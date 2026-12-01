@@ -21,12 +21,13 @@
     color: #181818;
     font-family: var(--font-sans);
     background-image: 
+      radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 0),
       linear-gradient(to right, rgba(24, 24, 24, 0.06) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(24, 24, 24, 0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-size: 4px 4px, 24px 24px, 24px 24px;
   }
 
-  /* Light Mode: Alluminio anodizzato al posto del bianco piatto */
+  /* Light Mode: Alluminio anodizzato */
   .bg-\[\#F7F7F5\] {
     background-color: #DCDDDA !important;
   }
@@ -34,7 +35,7 @@
     background-color: #ECEEEB !important;
   }
   .hover\:bg-\[\#EAEAE6\]:hover {
-    background-color: #F4F5F3 !important;
+    background-color: #F6F7F5 !important;
   }
 
   /* Dark Mode: Conversione globale di tutti i pannelli, tasti e bordi */
@@ -42,8 +43,10 @@
     background-color: #111111;
     color: #F0F0EC;
     background-image: 
+      radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
       linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 4px 4px, 24px 24px, 24px 24px;
   }
 
   html.dark .bg-\[\#F7F7F5\] {
@@ -85,32 +88,113 @@
   }
 }
 
+/* Scocca hardware con filo di luce superiore */
 .te-shadow {
-  box-shadow: 3px 3px 0px #181818;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    3px 3px 0px #181818;
 }
 
 html.dark .te-shadow {
-  box-shadow: 3px 3px 0px #000000;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    3px 3px 0px #000000;
 }
 
-.te-shadow-sm {
-  box-shadow: 2px 2px 0px #181818;
+/* Card progetto con bordo che si illumina in arancione al passaggio */
+.te-card {
+  transition: border-color 0.15s ease;
 }
 
-html.dark .te-shadow-sm {
-  box-shadow: 2px 2px 0px #000000;
+.te-card:hover {
+  border-color: #FF4F00 !important;
 }
 
+/* Display LCD incassato nella scocca */
+.te-lcd {
+  box-shadow: 
+    inset 0 2px 6px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+html.dark .te-lcd {
+  box-shadow: 
+    inset 0 2px 8px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* =========================================================
+   TASTI FISICI MECCANICI (Bianchi, Neri e Arancioni calibrati)
+   ========================================================= */
 .te-key {
-  transition: transform 0.06s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.06s cubic-bezier(0.2, 0, 0, 1);
-  box-shadow: 3px 3px 0px #181818;
+  transition: 
+    transform 0.06s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.06s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    3px 3px 0px #181818;
 }
 
 html.dark .te-key {
-  box-shadow: 3px 3px 0px #000000;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    3px 3px 0px #000000;
 }
 
+/* Calibrazione specifica per i tasti NERI (es. ALL PROJECTS, tab attive) */
+.te-key.bg-\[\#181818\] {
+  background-color: #262729 !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    3px 3px 0px #121212 !important;
+}
+
+html.dark .te-key.bg-\[\#181818\] {
+  background-color: #161719 !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    3px 3px 0px #000000 !important;
+}
+
+/* Calibrazione specifica per i tasti ARANCIONI (es. EMAIL, tasto attivo SkillPad) */
+.te-key.bg-\[\#FF4F00\] {
+  background-color: #FF4F00 !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    3px 3px 0px #181818 !important;
+}
+
+html.dark .te-key.bg-\[\#FF4F00\] {
+  background-color: #FF4F00 !important;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    3px 3px 0px #000000 !important;
+}
+
+/* Hover su tutti i tasti */
+.te-key:hover {
+  border-color: #FF4F00 !important;
+}
+
+.te-key.bg-\[\#FF4F00\]:hover {
+  background-color: #FF621A !important;
+  border-color: #181818 !important;
+}
+
+html.dark .te-key.bg-\[\#FF4F00\]:hover {
+  border-color: #F0F0EC !important;
+}
+
+/* Corsa meccanica al click (identica per bianchi, neri e arancioni) */
 .te-key:active {
   transform: translate(3px, 3px);
-  box-shadow: 0px 0px 0px #181818;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark .te-key:active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7) !important;
 }

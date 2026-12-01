@@ -1,4 +1,3 @@
-// src/components/SkillPad.tsx
 import React, { useState } from 'react';
 import { sfx } from '../utils/sound';
 
@@ -41,8 +40,8 @@ export default function SkillPad() {
         <span className="font-mono text-[10px] text-[#6E6E6A]">TAP KEY TO INSPECT</span>
       </div>
 
-      {/* Display LCD Monocromatico */}
-      <div className="bg-[#1A211A] border-2 border-[#181818] p-3 mb-4 font-mono text-[#88FF88] min-h-[88px] flex flex-col justify-between">
+      {/* Display LCD Monocromatico Incassato */}
+      <div className="bg-[#1A211A] border-2 border-[#181818] p-3 mb-4 font-mono text-[#88FF88] min-h-[88px] flex flex-col justify-between te-lcd">
         <div className="flex justify-between items-center text-[11px] opacity-80">
           <span>CH-{active.id} // {active.category}</span>
           <span className="inline-block w-2 h-2 bg-[#88FF88] animate-pulse" />
@@ -63,13 +62,19 @@ export default function SkillPad() {
             <button
               key={skill.id}
               onClick={() => handlePress(skill)}
-              className={`py-2.5 px-1.5 border border-[#181818] font-mono text-[11px] sm:text-xs font-bold text-center cursor-pointer te-key flex flex-col items-center gap-1 ${
+              className={`group py-2.5 px-1.5 border border-[#181818] font-mono text-[11px] sm:text-xs font-bold text-center cursor-pointer te-key flex flex-col items-center gap-1 ${
                 isSelected
                   ? 'bg-[#FF4F00] text-white'
                   : 'bg-white text-[#181818] hover:bg-[#EAEAE6]'
               }`}
             >
-              <span className={`text-[9px] ${isSelected ? 'text-white/80' : 'text-[#6E6E6A]'}`}>
+              <span
+                className={`text-[9px] transition-colors ${
+                  isSelected
+                    ? 'text-white/85'
+                    : 'text-[#6E6E6A] group-hover:text-[#FF4F00]'
+                }`}
+              >
                 {skill.id}
               </span>
               <span className="leading-none">{skill.label}</span>

@@ -37,28 +37,28 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <a
           href="/archive"
-          class="font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-2"
+          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-2"
         >
           <span>ALL PROJECTS</span>
-          <ArrowUpRight size={16} />
+          <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
         </a>
         <a
           href="https://github.com/nizare-elziani"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] border border-[#181818] te-key inline-flex items-center gap-2"
+          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
         >
-          <FolderGit2 size={16} />
+          <FolderGit2 size={16} className="transition-colors group-hover:text-[#FF4F00]" />
           <span>GITHUB</span>
         </a>
         <a
           href="https://www.linkedin.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] border border-[#181818] te-key inline-flex items-center gap-2"
+          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
         >
           <span>LINKEDIN</span>
-          <ArrowUpRight size={16} />
+          <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
         </a>
       </div>
     </div>
@@ -85,7 +85,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       
       <!-- MOD-01: TESI MAGISTRALE (Occupa 2 colonne su md+) -->
-      <article class="md:col-span-2 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-6 te-shadow flex flex-col justify-between">
+      <article class="md:col-span-2 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-6 te-shadow te-card flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[#181818]/20">
             <span class="font-mono text-xs font-bold bg-[#FF4F00] text-white px-2 py-0.5 border border-[#181818]">
@@ -112,16 +112,16 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           </div>
           <a
             href="/archive"
-            class="font-mono text-xs font-bold inline-flex items-center gap-1 hover:text-[#FF4F00] transition-colors"
+            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#FF4F00] hover:text-white border border-[#181818] te-key inline-flex items-center gap-1"
           >
             <span>READ SPECS</span>
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </article>
 
       <!-- MOD-02: ANNs & DEEP LEARNING -->
-      <article class="border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow flex flex-col justify-between">
+      <article class="border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow te-card flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[#181818]/20">
             <span class="font-mono text-xs font-bold bg-[#181818] text-white px-2 py-0.5">
@@ -148,16 +148,16 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           </div>
           <a
             href="/archive"
-            class="font-mono text-xs font-bold inline-flex items-center gap-1 hover:text-[#FF4F00]"
+            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#FF4F00] hover:text-white border border-[#181818] te-key inline-flex items-center gap-1"
           >
             <span>DETAILS</span>
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </article>
 
       <!-- MOD-03: MYSHELFIE -->
-      <article class="border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow flex flex-col justify-between">
+      <article class="border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow te-card flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[#181818]/20">
             <span class="font-mono text-xs font-bold bg-[#181818] text-white px-2 py-0.5">
@@ -184,10 +184,10 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           </div>
           <a
             href="/archive"
-            class="font-mono text-xs font-bold inline-flex items-center gap-1 hover:text-[#FF4F00]"
+            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#FF4F00] hover:text-white border border-[#181818] te-key inline-flex items-center gap-1"
           >
             <span>DETAILS</span>
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </article>
@@ -249,7 +249,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
 
       <div class="font-mono text-xs font-bold text-[#88FF88] flex items-center gap-1">
         <span>OPEN_ARCHIVE.EXE</span>
-        <ArrowUpRight size={15} />
+        <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </div>
     </a>
   </section>
