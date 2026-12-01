@@ -1,16 +1,262 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import SkillPad from '../components/SkillPad';
+import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'lucide-react';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Nizare Elziani // Software, AI & HPC Engineer">
+  <!-- HERO SECTION (Mobile: 1 colonna | Desktop: 2 colonne asimmetriche) -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+    <!-- Modulo Identità (7 colonne su desktop) -->
+    <div class="lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-7 te-shadow flex flex-col justify-between">
+      <div>
+        <!-- Barra Stato -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-[#181818]/20">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#00C853] border border-[#181818] animate-pulse"></span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider">
+              STATUS: OPEN TO WORK
+            </span>
+          </div>
+          <span class="font-mono text-xs text-[#6E6E6A]">MILAN, IT // UTC+1</span>
+        </div>
+
+        <!-- Titolo e Ruolo -->
+        <p class="font-mono text-xs sm:text-sm text-[#FF4F00] font-bold mb-2">
+          M.SC. HIGH PERFORMANCE ENGINEERING @ POLIMI
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-4 uppercase">
+          Software, AI &amp; HPC Engineer.
+        </h1>
+        <p class="text-sm sm:text-base text-[#181818]/85 leading-relaxed mb-6">
+          Neolaureato magistrale al <strong>Politecnico di Milano</strong> (107/110) con background in Computer Science Engineering (101/110). Progetto sistemi software scalabili, pipeline di Deep Learning &amp; Computer Vision e soluzioni ottimizzate ad alte prestazioni.
+        </p>
+      </div>
+
+      <!-- Azioni Rapide Mobile-Friendly -->
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href="/archive"
+          class="font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-2"
+        >
+          <span>ALL PROJECTS</span>
+          <ArrowUpRight size={16} />
+        </a>
+        <a
+          href="https://github.com/nizare-elziani"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] border border-[#181818] te-key inline-flex items-center gap-2"
+        >
+          <FolderGit2 size={16} />
+          <span>GITHUB</span>
+        </a>
+        <a
+          href="https://www.linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] border border-[#181818] te-key inline-flex items-center gap-2"
+        >
+          <span>LINKEDIN</span>
+          <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </div>
+
+    <!-- Modulo Pad Interattivo (5 colonne su desktop) -->
+    <div class="lg:col-span-5">
+      <SkillPad client:load />
+    </div>
+  </section>
+
+  <!-- SEZIONE FEATURED PROJECTS (3 Moduli Principali) -->
+  <section class="mb-10">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 bg-[#181818] inline-block"></span>
+        <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wider">
+          SELECTED_MODULES // FEATURED WORK
+        </h2>
+      </div>
+      <span class="font-mono text-xs text-[#6E6E6A] hidden sm:inline">REV. 2026</span>
+    </div>
+
+    <!-- Griglia Responsiva: 1 colonna su mobile, 2 su tablet/desktop con Tesi a tutta larghezza -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- MOD-01: TESI MAGISTRALE (Occupa 2 colonne su md+) -->
+      <article class="md:col-span-2 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-6 te-shadow flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[#181818]/20">
+            <span class="font-mono text-xs font-bold bg-[#FF4F00] text-white px-2 py-0.5 border border-[#181818]">
+              MOD-01 // M.SC. THESIS
+            </span>
+            <span class="font-mono text-xs text-[#6E6E6A]">HIGH PERFORMANCE COMPUTING // 2025-2026</span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">
+            Titolo della tua Tesi Magistrale (da personalizzare)
+          </h3>
+          <p class="text-sm sm:text-base text-[#181818]/85 mb-4 leading-relaxed max-w-3xl">
+            Breve descrizione tecnica del problema affrontato, dell'architettura parallela/ottimizzata sviluppata e dello speedup o risultato ottenuto rispetto alla baseline.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#181818]/15">
+          <div class="flex flex-wrap gap-1.5">
+            {['C++', 'CUDA / OpenMP', 'HPC', 'Performance Optimization'].map((tag) => (
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-white border border-[#181818]">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <a
+            href="/archive"
+            class="font-mono text-xs font-bold inline-flex items-center gap-1 hover:text-[#FF4F00] transition-colors"
+          >
+            <span>READ SPECS</span>
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </article>
+
+      <!-- MOD-02: ANNs & DEEP LEARNING -->
+      <article class="border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[#181818]/20">
+            <span class="font-mono text-xs font-bold bg-[#181818] text-white px-2 py-0.5">
+              MOD-02 // AI &amp; VISION
+            </span>
+            <Cpu size={16} className="text-[#6E6E6A]" />
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-bold mb-2">
+            ANNs &amp; Deep Learning Suite
+          </h3>
+          <p class="text-sm text-[#181818]/85 mb-4 leading-relaxed">
+            Due challenge progettuali sviluppate al Politecnico di Milano focalizzate su Image Classification, architetture CNN/Transfer Learning e Time-Series Forecasting.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#181818]/15">
+          <div class="flex flex-wrap gap-1.5">
+            {['Python', 'PyTorch', 'Computer Vision', 'Deep Learning'].map((tag) => (
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-white border border-[#181818]">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <a
+            href="/archive"
+            class="font-mono text-xs font-bold inline-flex items-center gap-1 hover:text-[#FF4F00]"
+          >
+            <span>DETAILS</span>
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </article>
+
+      <!-- MOD-03: MYSHELFIE -->
+      <article class="border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[#181818]/20">
+            <span class="font-mono text-xs font-bold bg-[#181818] text-white px-2 py-0.5">
+              MOD-03 // SOFTWARE ENG
+            </span>
+            <Code2 size={16} className="text-[#6E6E6A]" />
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-bold mb-2">
+            MyShelfie — Distributed Multiplayer
+          </h3>
+          <p class="text-sm text-[#181818]/85 mb-4 leading-relaxed">
+            Implementazione ingegnerizzata completa in Java con architettura MVC, comunicazione di rete doppia (Socket &amp; RMI), supporto multi-partita, CLI e GUI JavaFX.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#181818]/15">
+          <div class="flex flex-wrap gap-1.5">
+            {['Java', 'MVC', 'RMI / Socket', 'JavaFX', 'JUnit'].map((tag) => (
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-white border border-[#181818]">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <a
+            href="/archive"
+            class="font-mono text-xs font-bold inline-flex items-center gap-1 hover:text-[#FF4F00]"
+          >
+            <span>DETAILS</span>
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SEZIONE EDUCATION & CALLOUT ARCHIVIO -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+    <!-- Spec Sheet Formazione (7 colonne) -->
+    <div class="lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow">
+      <div class="flex items-center gap-2 mb-4 pb-2 border-b border-[#181818]/20">
+        <GraduationCap size={18} />
+        <h2 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
+          EDUCATION_LOG // POLITECNICO DI MILANO
+        </h2>
+      </div>
+
+      <div class="space-y-4 font-mono text-xs sm:text-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#181818]/10">
+          <div>
+            <span class="font-bold block text-[#181818]">M.Sc. in High Performance Engineering</span>
+            <span class="text-xs text-[#6E6E6A]">HPC, Parallel &amp; Distributed Systems, AI</span>
+          </div>
+          <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center">
+            107 / 110
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <span class="font-bold block text-[#181818]">B.Sc. in Computer Science Engineering</span>
+            <span class="text-xs text-[#6E6E6A]">Ingegneria Informatica</span>
+          </div>
+          <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center">
+            101 / 110
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modulo Accesso Archivio Completo (5 colonne) -->
+    <a
+      href="/archive"
+      class="lg:col-span-5 border-2 border-[#181818] bg-[#181818] text-white p-5 te-key flex flex-col justify-between group"
+    >
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs text-[#FF4F00] font-bold">DATABASE // 02</span>
+        <Layers size={18} className="text-white/70 group-hover:text-[#FF4F00] transition-colors" />
+      </div>
+
+      <div class="my-4">
+        <h3 class="text-xl sm:text-2xl font-bold uppercase mb-1">
+          Explore Full Project Archive
+        </h3>
+        <p class="font-mono text-xs text-white/75">
+          Tutti i progetti universitari e indipendenti filtrabili per categoria.
+        </p>
+      </div>
+
+      <div class="font-mono text-xs font-bold text-[#88FF88] flex items-center gap-1">
+        <span>OPEN_ARCHIVE.EXE</span>
+        <ArrowUpRight size={15} />
+      </div>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t-2 border-[#181818] pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-[#6E6E6A]">
+    <span>© 2026 NIZARE ELZIANI // BUILT WITH ASTRO &amp; TAILWIND</span>
+    <span>DESIGNED IN MILAN // INSPIRED BY TEENAGE ENGINEERING</span>
+  </footer>
+</Layout>

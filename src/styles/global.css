@@ -1,1 +1,45 @@
 @import "tailwindcss";
+
+@theme {
+  --color-te-bg: #EAEAE6;
+  --color-te-panel: #F7F7F5;
+  --color-te-ink: #181818;
+  --color-te-muted: #6E6E6A;
+  --color-te-orange: #FF4F00;
+  --color-te-green: #00C853;
+  --color-te-lcd: #1A211A;
+  --color-te-lcd-text: #88FF88;
+
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-te-bg);
+    color: var(--color-te-ink);
+    font-family: var(--font-sans);
+    background-image: 
+      linear-gradient(to right, rgba(24, 24, 24, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 24, 24, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+.te-shadow {
+  box-shadow: 3px 3px 0px #181818;
+}
+
+.te-shadow-sm {
+  box-shadow: 2px 2px 0px #181818;
+}
+
+.te-key {
+  transition: transform 0.06s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.06s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: 3px 3px 0px #181818;
+}
+
+.te-key:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px #181818;
+}

@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Nizare Elziani — Software, AI & High Performance Computing Engineer (Politecnico di Milano)",
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen antialiased selection:bg-[#FF4F00] selection:text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+      <Navbar currentPath={currentPath} client:load />
+      <main>
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
