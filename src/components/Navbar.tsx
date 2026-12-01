@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Volume2, VolumeX, Check, Copy, Sun, Moon } from 'lucide-react';
 import { sfx } from '../utils/sound';
+import { TorxScrew, AudioJackIcon } from './HardwareIcons';
 
 interface NavbarProps {
   currentPath: string;
@@ -39,7 +40,6 @@ export default function Navbar({ currentPath }: NavbarProps) {
   };
 
   const handleCopyEmail = () => {
-    // Sostituisci con le due metà della tua vera email per evitare bot
     const user = 'nizare.elziani';
     const domain = 'gmail.com';
     navigator.clipboard.writeText(`${user}@${domain}`);
@@ -51,8 +51,14 @@ export default function Navbar({ currentPath }: NavbarProps) {
   const isArchive = currentPath.startsWith('/archive');
 
   return (
-    <header className="mb-8 border-2 border-[#181818] bg-[#F7F7F5] p-3 sm:p-4 te-shadow">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <header className="relative mb-8 border-2 border-[#181818] bg-[#F7F7F5] px-4 py-3.5 sm:px-5 sm:py-4 te-shadow">
+      {/* 4 Viti Torx agli angoli della scocca */}
+      <TorxScrew className="absolute top-1.5 left-1.5" />
+      <TorxScrew className="absolute top-1.5 right-1.5" />
+      <TorxScrew className="absolute bottom-1.5 left-1.5" />
+      <TorxScrew className="absolute bottom-1.5 right-1.5" />
+
+      <div className="flex flex-wrap items-center justify-between gap-4 px-1.5">
         <a
           href="/"
           onPointerDown={() => sfx.playClick(400)}
@@ -60,9 +66,12 @@ export default function Navbar({ currentPath }: NavbarProps) {
         >
           <div className="w-4 h-4 bg-[#FF4F00] border border-[#181818] group-hover:rotate-90 transition-transform" />
           <div>
-            <span className="font-mono text-xs text-[#6E6E6A] block leading-none">
-              SYS.2026 // POLIMI-HPC
-            </span>
+            <div className="flex items-center gap-2 leading-none">
+              <span className="font-mono text-xs text-[#6E6E6A]">
+                SYS.2026 // POLIMI-HPC
+              </span>
+              <AudioJackIcon />
+            </div>
             <span className="font-bold tracking-tight text-base sm:text-lg uppercase">
               NIZARE ELZIANI
             </span>
@@ -102,11 +111,9 @@ export default function Navbar({ currentPath }: NavbarProps) {
             title={dark ? 'Passa a tema Chiaro' : 'Passa a tema Scuro'}
             className="relative w-13 h-7.5 rounded-full border border-[#181818] bg-[#C7C9C3] dark:bg-[#141413] px-2 flex items-center justify-between cursor-pointer shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)] transition-colors hover:border-[#FF4F00]"
           >
-            {/* Tacche incassate sul binario */}
             <span className="w-1 h-1 rounded-full bg-[#181818]/35 dark:bg-white/25" />
             <span className="w-1 h-1 rounded-full bg-[#181818]/35 dark:bg-white/25" />
 
-            {/* Pomello circolare con icona dello stato attivo */}
             <span
               className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full border border-[#181818] bg-[#ECEEEB] dark:bg-[#2A2A28] shadow-[1px_1px_0px_#181818] dark:shadow-[1px_1px_0px_#000000] transition-transform duration-150 ease-out flex items-center justify-center ${
                 dark ? 'translate-x-[22px]' : 'translate-x-0'

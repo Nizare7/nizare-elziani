@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SkillPad from '../components/SkillPad';
+import { TorxScrew, UsbCIcon } from '../components/HardwareIcons';
 import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'lucide-react';
 ---
 
@@ -8,8 +9,14 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
   <!-- HERO SECTION (Mobile: 1 colonna | Desktop: 2 colonne asimmetriche) -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
     <!-- Modulo Identità (7 colonne su desktop) -->
-    <div class="lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-7 te-shadow flex flex-col justify-between">
-      <div>
+    <div class="relative lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-7 te-shadow flex flex-col justify-between">
+      {/* 4 Viti Torx agli angoli della scocca */}
+      <TorxScrew className="absolute top-1.5 left-1.5" />
+      <TorxScrew className="absolute top-1.5 right-1.5" />
+      <TorxScrew className="absolute bottom-1.5 left-1.5" />
+      <TorxScrew className="absolute bottom-1.5 right-1.5" />
+
+      <div class="px-1">
         <!-- Barra Stato con Griglia Speaker OP-1 / EP-133 -->
         <div class="flex items-center justify-between gap-3 mb-6 pb-3 border-b border-[#181818]/20">
           <div class="flex items-center gap-2">
@@ -21,7 +28,6 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
 
           <div class="flex items-center gap-3">
             <span class="font-mono text-xs text-[#6E6E6A] hidden sm:inline">MILAN, IT // UTC+1</span>
-            <!-- Griglia Speaker forata -->
             <div class="w-14 h-3.5 te-speaker-grid" aria-hidden="true"></div>
           </div>
         </div>
@@ -39,36 +45,32 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
       </div>
 
       <!-- Azioni Rapide Mobile-Friendly -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            href="/archive"
-            class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-2"
-          >
-            <span>ALL PROJECTS</span>
-            <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
-          </a>
-          <a
-            href="https://github.com/nizare-elziani"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
-          >
-            <FolderGit2 size={16} className="transition-colors group-hover:text-[#FF4F00]" />
-            <span>GITHUB</span>
-          </a>
-          <a
-            href="https://www.linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
-          >
-            <span>LINKEDIN</span>
-            <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
-          </a>
-        </div>
-
-        <span class="font-mono text-[10px] text-[#6E6E6A] hidden sm:inline">+ I/O_PORT</span>
+      <div class="flex flex-wrap items-center gap-3 pt-2 px-1">
+        <a
+          href="/archive"
+          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-2"
+        >
+          <span>ALL PROJECTS</span>
+          <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
+        </a>
+        <a
+          href="https://github.com/nizare-elziani"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
+        >
+          <FolderGit2 size={16} className="transition-colors group-hover:text-[#FF4F00]" />
+          <span>GITHUB</span>
+        </a>
+        <a
+          href="https://www.linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
+        >
+          <span>LINKEDIN</span>
+          <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
+        </a>
       </div>
     </div>
 
@@ -87,20 +89,18 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           SELECTED_MODULES // FEATURED WORK
         </h2>
       </div>
-      <span class="font-mono text-xs text-[#6E6E6A] hidden sm:inline">+ REV. 2026 [03 UNITS]</span>
+      <span class="font-mono text-xs text-[#6E6E6A] hidden sm:inline">REV. 2026</span>
     </div>
 
-    <!-- Griglia Responsiva: 1 colonna su mobile, 2 su tablet/desktop con Tesi a tutta larghezza -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      
-      <!-- MOD-01: TESI MAGISTRALE (Occupa 2 colonne su md+) -->
+      <!-- MOD-01: TESI MAGISTRALE -->
       <article class="md:col-span-2 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-6 te-shadow te-card flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[#181818]/20">
             <span class="font-mono text-xs font-bold bg-[#FF4F00] text-white px-2 py-0.5 border border-[#181818]">
               MOD-01 // M.SC. THESIS
             </span>
-            <span class="font-mono text-xs text-[#6E6E6A]">HIGH PERFORMANCE COMPUTING // 2025-2026 +</span>
+            <span class="font-mono text-xs text-[#6E6E6A]">HIGH PERFORMANCE COMPUTING // 2025-2026</span>
           </div>
 
           <h3 class="text-xl sm:text-2xl font-bold mb-2">
@@ -206,36 +206,44 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
   <!-- SEZIONE EDUCATION & CALLOUT ARCHIVIO -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
     <!-- Spec Sheet Formazione (7 colonne) -->
-    <div class="lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow">
-      <div class="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-[#181818]/20">
-        <div class="flex items-center gap-2">
-          <GraduationCap size={18} />
-          <h2 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
-            EDUCATION_LOG // POLITECNICO DI MILANO
-          </h2>
-        </div>
-        <div class="w-10 h-3 te-speaker-grid hidden sm:block" aria-hidden="true"></div>
-      </div>
+    <div class="relative lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-6 te-shadow">
+      {/* 4 Viti Torx agli angoli della scocca */}
+      <TorxScrew className="absolute top-1.5 left-1.5" />
+      <TorxScrew className="absolute top-1.5 right-1.5" />
+      <TorxScrew className="absolute bottom-1.5 left-1.5" />
+      <TorxScrew className="absolute bottom-1.5 right-1.5" />
 
-      <div class="space-y-4 font-mono text-xs sm:text-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#181818]/10">
-          <div>
-            <span class="font-bold block text-[#181818]">M.Sc. in High Performance Engineering</span>
-            <span class="text-xs text-[#6E6E6A]">HPC, Parallel &amp; Distributed Systems, AI</span>
+      <div class="px-1">
+        <div class="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-[#181818]/20">
+          <div class="flex items-center gap-2">
+            <GraduationCap size={18} />
+            <h2 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
+              EDUCATION_LOG // POLITECNICO DI MILANO
+            </h2>
           </div>
-          <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center">
-            107 / 110
-          </span>
+          <div class="w-10 h-3 te-speaker-grid hidden sm:block" aria-hidden="true"></div>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <div>
-            <span class="font-bold block text-[#181818]">B.Sc. in Computer Science Engineering</span>
-            <span class="text-xs text-[#6E6E6A]">Ingegneria Informatica</span>
+        <div class="space-y-4 font-mono text-xs sm:text-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#181818]/10">
+            <div>
+              <span class="font-bold block text-[#181818]">M.Sc. in High Performance Engineering</span>
+              <span class="text-xs text-[#6E6E6A]">HPC, Parallel &amp; Distributed Systems, AI</span>
+            </div>
+            <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center">
+              107 / 110
+            </span>
           </div>
-          <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center">
-            101 / 110
-          </span>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <span class="font-bold block text-[#181818]">B.Sc. in Computer Science Engineering</span>
+              <span class="text-xs text-[#6E6E6A]">Ingegneria Informatica</span>
+            </div>
+            <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center">
+              101 / 110
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -266,9 +274,13 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
     </a>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t-2 border-[#181818] pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-[#6E6E6A]">
+  <!-- FOOTER CON PORTA USB-C -->
+  <footer class="border-t-2 border-[#181818] pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[#6E6E6A]">
     <span>© 2026 NIZARE ELZIANI // BUILT WITH ASTRO &amp; TAILWIND</span>
-    <span>DESIGNED IN MILAN // INSPIRED BY TEENAGE ENGINEERING</span>
+    <div class="flex items-center gap-3">
+      <UsbCIcon />
+      <span class="opacity-40">|</span>
+      <span class="text-[11px]">S/N 2026-MI-HPC</span>
+    </div>
   </footer>
 </Layout>

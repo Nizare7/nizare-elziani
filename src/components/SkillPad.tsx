@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { sfx } from '../utils/sound';
+import { TorxScrew, UartIcon } from './HardwareIcons';
 
 interface SkillNode {
   id: string;
@@ -27,16 +28,22 @@ export default function SkillPad() {
   const [active, setActive] = useState<SkillNode>(SKILLS[0]);
 
   return (
-    <div className="border-2 border-[#181818] bg-[#F7F7F5] p-4 te-shadow flex flex-col justify-between">
-      {/* Header serigrafato del modulo */}
-      <div className="flex items-center justify-between mb-3 border-b border-[#181818]/20 pb-2">
+    <div className="relative border-2 border-[#181818] bg-[#F7F7F5] p-4 sm:p-5 te-shadow flex flex-col justify-between">
+      {/* 4 Viti Torx agli angoli della scocca */}
+      <TorxScrew className="absolute top-1.5 left-1.5" />
+      <TorxScrew className="absolute top-1.5 right-1.5" />
+      <TorxScrew className="absolute bottom-1.5 left-1.5" />
+      <TorxScrew className="absolute bottom-1.5 right-1.5" />
+
+      {/* Header serigrafato del modulo con porta UART */}
+      <div className="flex items-center justify-between mb-3 border-b border-[#181818]/20 pb-2 px-1.5">
         <div className="flex items-center gap-1.5">
           <span className="font-mono text-[10px] text-[#6E6E6A]">+</span>
           <span className="font-mono text-xs font-bold tracking-wider uppercase">
             UNIT // SKILL_MATRIX_3X3
           </span>
         </div>
-        <span className="font-mono text-[10px] text-[#6E6E6A]">TAP KEY +</span>
+        <UartIcon />
       </div>
 
       {/* Display LCD Strumentale Incassato */}
