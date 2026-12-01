@@ -27,7 +27,7 @@ export default function SkillPad() {
   const [active, setActive] = useState<SkillNode>(SKILLS[0]);
 
   const handlePress = (skill: SkillNode) => {
-    sfx.playClick(skill.freq);
+    sfx.playPad(skill.freq);
     setActive(skill);
   };
 
@@ -93,7 +93,9 @@ export default function SkillPad() {
           return (
             <button
               key={skill.id}
-              onClick={() => handlePress(skill)}
+              type="button"
+              data-sfx="custom"
+              onPointerDown={() => handlePress(skill)}
               className={`group py-2.5 px-2 border border-[#181818] font-mono text-[11px] sm:text-xs font-bold cursor-pointer te-key flex flex-col justify-between gap-1.5 ${
                 isSelected
                   ? 'bg-[#FF4F00] text-white'

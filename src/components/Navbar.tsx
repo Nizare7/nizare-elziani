@@ -14,11 +14,21 @@ export default function Navbar({ currentPath }: NavbarProps) {
   useEffect(() => {
     setSfxOn(sfx.isEnabled());
     setDark(document.documentElement.classList.contains('dark'));
+
+    const handleGlobalKeyPress = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      const keyEl = target?.closest('.te-key') as HTMLElement | null;
+      if (!keyEl || keyEl.dataset.sfx === 'custom') return;
+      sfx.playClick(420);
+    };
+
+    document.addEventListener('pointerdown', handleGlobalKeyPress);
+    return () => document.removeEventListener('pointerdown', handleGlobalKeyPress);
   }, []);
 
   const handleToggleTheme = () => {
-    sfx.playClick(460);
     const nextDark = !dark;
+    sfx.playSwitch(nextDark);
     setDark(nextDark);
     document.documentElement.classList.toggle('dark', nextDark);
     localStorage.setItem('te-theme', nextDark ? 'dark' : 'light');
@@ -29,7 +39,6 @@ export default function Navbar({ currentPath }: NavbarProps) {
   };
 
   const handleCopyEmail = () => {
-    sfx.playClick(520);
     // Sostituisci con le due metà della tua vera email per evitare bot
     const user = 'nizare.elziani';
     const domain = 'gmail.com';
@@ -46,7 +55,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <a
           href="/"
-          onClick={() => sfx.playClick(400)}
+          onPointerDown={() => sfx.playClick(400)}
           className="flex items-center gap-3 group"
         >
           <div className="w-4 h-4 bg-[#FF4F00] border border-[#181818] group-hover:rotate-90 transition-transform" />
@@ -63,7 +72,6 @@ export default function Navbar({ currentPath }: NavbarProps) {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href="/"
-            onClick={() => sfx.playClick(380)}
             className={`font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] font-medium te-key ${
               isHome
                 ? 'bg-[#181818] text-white'
@@ -75,7 +83,6 @@ export default function Navbar({ currentPath }: NavbarProps) {
 
           <a
             href="/archive"
-            onClick={() => sfx.playClick(380)}
             className={`font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] font-medium te-key ${
               isArchive
                 ? 'bg-[#181818] text-white'
@@ -85,26 +92,50 @@ export default function Navbar({ currentPath }: NavbarProps) {
             02.ARCHIVE
           </a>
 
+          {/* Interruttore Slider Meccanico Chiaro / Scuro */}
           <button
+            type="button"
+            role="switch"
+            aria-checked={dark}
+            data-sfx="custom"
             onClick={handleToggleTheme}
-            title="Cambia tema Chiaro / Scuro"
-            className="p-1.5 sm:p-2 border border-[#181818] bg-white text-[#181818] hover:bg-[#EAEAE6] cursor-pointer te-key"
+            title={dark ? 'Passa a tema Chiaro' : 'Passa a tema Scuro'}
+            className="relative w-13 h-7.5 rounded-full border border-[#181818] bg-[#C7C9C3] dark:bg-[#141413] px-2 flex items-center justify-between cursor-pointer shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)] transition-colors hover:border-[#FF4F00]"
           >
-            {dark ? <Sun size={14} className="text-[#FF5500]" /> : <Moon size={14} />}
+            {/* Tacche incassate sul binario */}
+            <span className="w-1 h-1 rounded-full bg-[#181818]/35 dark:bg-white/25" />
+            <span className="w-1 h-1 rounded-full bg-[#181818]/35 dark:bg-white/25" />
+
+            {/* Pomello circolare con icona dello stato attivo */}
+            <span
+              className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full border border-[#181818] bg-[#ECEEEB] dark:bg-[#2A2A28] shadow-[1px_1px_0px_#181818] dark:shadow-[1px_1px_0px_#000000] transition-transform duration-150 ease-out flex items-center justify-center ${
+                dark ? 'translate-x-[22px]' : 'translate-x-0'
+              }`}
+            >
+              {dark ? (
+                <Moon size={12} className="text-[#FF4F00]" />
+              ) : (
+                <Sun size={12} className="text-[#FF4F00]" />
+              )}
+            </span>
           </button>
 
+          {/* Pulsante Rotondo Audio (Solo Icona) */}
           <button
+            type="button"
+            data-sfx="custom"
             onClick={handleToggleSfx}
             title="Attiva/Disattiva suoni meccanici"
-            className={`font-mono text-xs px-2.5 py-1.5 border border-[#181818] flex items-center gap-1.5 cursor-pointer te-key ${
+            aria-label="Toggle audio"
+            className={`relative w-8 h-8 rounded-full border border-[#181818] flex items-center justify-center cursor-pointer te-key ${
               sfxOn ? 'bg-[#181818] text-[#88FF88]' : 'bg-white text-[#6E6E6A]'
             }`}
           >
             {sfxOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            <span className="hidden sm:inline">SFX</span>
           </button>
 
           <button
+            type="button"
             onClick={handleCopyEmail}
             className="font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] bg-[#FF4F00] text-white font-bold flex items-center gap-1.5 cursor-pointer te-key"
           >
