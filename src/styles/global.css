@@ -212,7 +212,7 @@ html.dark .te-speaker-grid {
   opacity: 0.25;
 }
 
-/* LED Tasti SkillPad (Riposo -> Hover leggero solo se non attivo -> Pressione arancione forte -> Selezionato verde) */
+/* LED Tasti SkillPad (Solo se NON selezionato: Hover arancione leggero -> Pressione arancione forte) */
 .te-pad-led {
   background-color: rgba(24, 24, 24, 0.2);
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
@@ -226,13 +226,12 @@ html.dark .te-pad-led {
   background-color: rgba(255, 79, 0, 0.5);
 }
 
+.group:active .te-pad-led:not(.is-selected) {
+  background-color: #FF4F00 !important;
+  box-shadow: 0 0 6px #FF4F00 !important;
+}
+
 .te-pad-led.is-selected {
   background-color: #88FF88;
   box-shadow: 0 0 5px #88FF88;
-}
-
-.group:active .te-pad-led,
-.group:active .te-pad-led.is-selected {
-  background-color: #FF4F00 !important;
-  box-shadow: 0 0 6px #FF4F00 !important;
 }

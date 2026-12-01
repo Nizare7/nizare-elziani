@@ -26,11 +26,6 @@ const SKILLS: SkillNode[] = [
 export default function SkillPad() {
   const [active, setActive] = useState<SkillNode>(SKILLS[0]);
 
-  const handlePress = (skill: SkillNode) => {
-    sfx.playPad(skill.freq);
-    setActive(skill);
-  };
-
   return (
     <div className="border-2 border-[#181818] bg-[#F7F7F5] p-4 te-shadow flex flex-col justify-between">
       {/* Header serigrafato del modulo */}
@@ -95,7 +90,8 @@ export default function SkillPad() {
               key={skill.id}
               type="button"
               data-sfx="custom"
-              onPointerDown={() => handlePress(skill)}
+              onPointerDown={() => sfx.playPad(skill.freq)}
+              onClick={() => setActive(skill)}
               className={`group py-2.5 px-2 border border-[#181818] font-mono text-[11px] sm:text-xs font-bold cursor-pointer te-key flex flex-col justify-between gap-1.5 ${
                 isSelected
                   ? 'bg-[#FF4F00] text-white'
