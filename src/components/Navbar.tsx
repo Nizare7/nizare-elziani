@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, Check, Copy } from 'lucide-react';
+import { Volume2, VolumeX, Check, Copy, Sun, Moon } from 'lucide-react';
 import { sfx } from '../utils/sound';
 
 interface NavbarProps {
@@ -9,10 +9,20 @@ interface NavbarProps {
 export default function Navbar({ currentPath }: NavbarProps) {
   const [sfxOn, setSfxOn] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
     setSfxOn(sfx.isEnabled());
+    setDark(document.documentElement.classList.contains('dark'));
   }, []);
+
+  const handleToggleTheme = () => {
+    sfx.playClick(460);
+    const nextDark = !dark;
+    setDark(nextDark);
+    document.documentElement.classList.toggle('dark', nextDark);
+    localStorage.setItem('te-theme', nextDark ? 'dark' : 'light');
+  };
 
   const handleToggleSfx = () => {
     setSfxOn(sfx.toggle());
@@ -74,6 +84,14 @@ export default function Navbar({ currentPath }: NavbarProps) {
           >
             02.ARCHIVE
           </a>
+
+          <button
+            onClick={handleToggleTheme}
+            title="Cambia tema Chiaro / Scuro"
+            className="p-1.5 sm:p-2 border border-[#181818] bg-white text-[#181818] hover:bg-[#EAEAE6] cursor-pointer te-key"
+          >
+            {dark ? <Sun size={14} className="text-[#FF5500]" /> : <Moon size={14} />}
+          </button>
 
           <button
             onClick={handleToggleSfx}

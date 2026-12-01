@@ -1,10 +1,11 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-te-bg: #EAEAE6;
-  --color-te-panel: #F7F7F5;
+  --color-te-bg: #C7C9C3;
+  --color-te-panel: #DCDDDA;
   --color-te-ink: #181818;
-  --color-te-muted: #6E6E6A;
+  --color-te-muted: #525450;
   --color-te-orange: #FF4F00;
   --color-te-green: #00C853;
   --color-te-lcd: #1A211A;
@@ -16,13 +17,71 @@
 
 @layer base {
   body {
-    background-color: var(--color-te-bg);
-    color: var(--color-te-ink);
+    background-color: #C7C9C3;
+    color: #181818;
     font-family: var(--font-sans);
     background-image: 
-      linear-gradient(to right, rgba(24, 24, 24, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(24, 24, 24, 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgba(24, 24, 24, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 24, 24, 0.06) 1px, transparent 1px);
     background-size: 24px 24px;
+  }
+
+  /* Light Mode: Alluminio anodizzato al posto del bianco piatto */
+  .bg-\[\#F7F7F5\] {
+    background-color: #DCDDDA !important;
+  }
+  .bg-white {
+    background-color: #ECEEEB !important;
+  }
+  .hover\:bg-\[\#EAEAE6\]:hover {
+    background-color: #F4F5F3 !important;
+  }
+
+  /* Dark Mode: Conversione globale di tutti i pannelli, tasti e bordi */
+  html.dark body {
+    background-color: #111111;
+    color: #F0F0EC;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+
+  html.dark .bg-\[\#F7F7F5\] {
+    background-color: #1C1C1B !important;
+  }
+
+  html.dark .bg-white {
+    background-color: #2A2A28 !important;
+    color: #F0F0EC !important;
+  }
+
+  html.dark .hover\:bg-\[\#EAEAE6\]:hover {
+    background-color: #363633 !important;
+  }
+
+  html.dark .border-\[\#181818\] {
+    border-color: #464642 !important;
+  }
+
+  html.dark .border-\[\#181818\]\/20 {
+    border-color: rgba(240, 240, 236, 0.15) !important;
+  }
+
+  html.dark .border-\[\#181818\]\/15 {
+    border-color: rgba(240, 240, 236, 0.12) !important;
+  }
+
+  html.dark .border-\[\#181818\]\/10 {
+    border-color: rgba(240, 240, 236, 0.08) !important;
+  }
+
+  html.dark .text-\[\#181818\],
+  html.dark .text-\[\#181818\]\/85 {
+    color: #F0F0EC !important;
+  }
+
+  html.dark .text-\[\#6E6E6A\] {
+    color: #9A9A94 !important;
   }
 }
 
@@ -30,13 +89,25 @@
   box-shadow: 3px 3px 0px #181818;
 }
 
+html.dark .te-shadow {
+  box-shadow: 3px 3px 0px #000000;
+}
+
 .te-shadow-sm {
   box-shadow: 2px 2px 0px #181818;
+}
+
+html.dark .te-shadow-sm {
+  box-shadow: 2px 2px 0px #000000;
 }
 
 .te-key {
   transition: transform 0.06s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.06s cubic-bezier(0.2, 0, 0, 1);
   box-shadow: 3px 3px 0px #181818;
+}
+
+html.dark .te-key {
+  box-shadow: 3px 3px 0px #000000;
 }
 
 .te-key:active {
