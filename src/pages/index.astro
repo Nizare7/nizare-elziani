@@ -10,15 +10,20 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
     <!-- Modulo Identità (7 colonne su desktop) -->
     <div class="lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-7 te-shadow flex flex-col justify-between">
       <div>
-        <!-- Barra Stato -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-[#181818]/20">
+        <!-- Barra Stato con Griglia Speaker OP-1 / EP-133 -->
+        <div class="flex items-center justify-between gap-3 mb-6 pb-3 border-b border-[#181818]/20">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[#00C853] border border-[#181818] animate-pulse"></span>
             <span class="font-mono text-xs font-bold uppercase tracking-wider">
               STATUS: OPEN TO WORK
             </span>
           </div>
-          <span class="font-mono text-xs text-[#6E6E6A]">MILAN, IT // UTC+1</span>
+
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-[#6E6E6A] hidden sm:inline">MILAN, IT // UTC+1</span>
+            <!-- Griglia Speaker forata -->
+            <div class="w-14 h-3.5 te-speaker-grid" aria-hidden="true"></div>
+          </div>
         </div>
 
         <!-- Titolo e Ruolo -->
@@ -34,32 +39,36 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
       </div>
 
       <!-- Azioni Rapide Mobile-Friendly -->
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <a
-          href="/archive"
-          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-2"
-        >
-          <span>ALL PROJECTS</span>
-          <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
-        </a>
-        <a
-          href="https://github.com/nizare-elziani"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
-        >
-          <FolderGit2 size={16} className="transition-colors group-hover:text-[#FF4F00]" />
-          <span>GITHUB</span>
-        </a>
-        <a
-          href="https://www.linkedin.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
-        >
-          <span>LINKEDIN</span>
-          <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
-        </a>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/archive"
+            class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-2"
+          >
+            <span>ALL PROJECTS</span>
+            <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
+          </a>
+          <a
+            href="https://github.com/nizare-elziani"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
+          >
+            <FolderGit2 size={16} className="transition-colors group-hover:text-[#FF4F00]" />
+            <span>GITHUB</span>
+          </a>
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-2"
+          >
+            <span>LINKEDIN</span>
+            <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
+          </a>
+        </div>
+
+        <span class="font-mono text-[10px] text-[#6E6E6A] hidden sm:inline">+ I/O_PORT</span>
       </div>
     </div>
 
@@ -78,7 +87,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           SELECTED_MODULES // FEATURED WORK
         </h2>
       </div>
-      <span class="font-mono text-xs text-[#6E6E6A] hidden sm:inline">REV. 2026</span>
+      <span class="font-mono text-xs text-[#6E6E6A] hidden sm:inline">+ REV. 2026 [03 UNITS]</span>
     </div>
 
     <!-- Griglia Responsiva: 1 colonna su mobile, 2 su tablet/desktop con Tesi a tutta larghezza -->
@@ -91,7 +100,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
             <span class="font-mono text-xs font-bold bg-[#FF4F00] text-white px-2 py-0.5 border border-[#181818]">
               MOD-01 // M.SC. THESIS
             </span>
-            <span class="font-mono text-xs text-[#6E6E6A]">HIGH PERFORMANCE COMPUTING // 2025-2026</span>
+            <span class="font-mono text-xs text-[#6E6E6A]">HIGH PERFORMANCE COMPUTING // 2025-2026 +</span>
           </div>
 
           <h3 class="text-xl sm:text-2xl font-bold mb-2">
@@ -112,10 +121,10 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           </div>
           <a
             href="/archive"
-            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#FF4F00] hover:text-white border border-[#181818] te-key inline-flex items-center gap-1"
+            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1"
           >
             <span>READ SPECS</span>
-            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
           </a>
         </div>
       </article>
@@ -148,10 +157,10 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           </div>
           <a
             href="/archive"
-            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#FF4F00] hover:text-white border border-[#181818] te-key inline-flex items-center gap-1"
+            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1"
           >
             <span>DETAILS</span>
-            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
           </a>
         </div>
       </article>
@@ -184,10 +193,10 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           </div>
           <a
             href="/archive"
-            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#FF4F00] hover:text-white border border-[#181818] te-key inline-flex items-center gap-1"
+            class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1"
           >
             <span>DETAILS</span>
-            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
           </a>
         </div>
       </article>
@@ -198,11 +207,14 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
     <!-- Spec Sheet Formazione (7 colonne) -->
     <div class="lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 te-shadow">
-      <div class="flex items-center gap-2 mb-4 pb-2 border-b border-[#181818]/20">
-        <GraduationCap size={18} />
-        <h2 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
-          EDUCATION_LOG // POLITECNICO DI MILANO
-        </h2>
+      <div class="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-[#181818]/20">
+        <div class="flex items-center gap-2">
+          <GraduationCap size={18} />
+          <h2 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
+            EDUCATION_LOG // POLITECNICO DI MILANO
+          </h2>
+        </div>
+        <div class="w-10 h-3 te-speaker-grid hidden sm:block" aria-hidden="true"></div>
       </div>
 
       <div class="space-y-4 font-mono text-xs sm:text-sm">

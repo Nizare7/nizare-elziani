@@ -198,3 +198,41 @@ html.dark .te-key:active {
   transform: translate(3px, 3px);
   box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7) !important;
 }
+
+/* Griglia speaker micro-forata stile OP-1 / EP-133 */
+.te-speaker-grid {
+  background-image: radial-gradient(#181818 1.15px, transparent 1.15px);
+  background-size: 5px 5px;
+  opacity: 0.45;
+}
+
+html.dark .te-speaker-grid {
+  background-image: radial-gradient(#F0F0EC 1.15px, transparent 1.15px);
+  background-size: 5px 5px;
+  opacity: 0.25;
+}
+
+/* LED Tasti SkillPad (Riposo -> Hover leggero solo se non attivo -> Pressione arancione forte -> Selezionato verde) */
+.te-pad-led {
+  background-color: rgba(24, 24, 24, 0.2);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+html.dark .te-pad-led {
+  background-color: rgba(240, 240, 236, 0.2);
+}
+
+.group:hover .te-pad-led:not(.is-selected) {
+  background-color: rgba(255, 79, 0, 0.5);
+}
+
+.te-pad-led.is-selected {
+  background-color: #88FF88;
+  box-shadow: 0 0 5px #88FF88;
+}
+
+.group:active .te-pad-led,
+.group:active .te-pad-led.is-selected {
+  background-color: #FF4F00 !important;
+  box-shadow: 0 0 6px #FF4F00 !important;
+}
