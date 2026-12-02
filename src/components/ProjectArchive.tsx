@@ -251,7 +251,7 @@ export default function ProjectArchive() {
                         transform: `rotate(${item.angle}deg) translateY(-31px)`,
                       }}
                       className={`pointer-events-none absolute w-[1.5px] h-2 transition-colors ${
-                        isActive ? 'bg-[#FF4F00]' : 'bg-[#181818]/40'
+                        isActive ? 'bg-[#FF4F00]' : 'bg-[#181818]/40 dark:bg-white/35'
                       }`}
                     />
 
@@ -299,7 +299,7 @@ export default function ProjectArchive() {
                 onClick={handleStepDial}
                 title="Rotate selector: ALL / UNIVERSITY / INDEPENDENT"
                 aria-label={`Filter selector: ${currentOriginMeta.label[lang]}`}
-                className="relative w-12 h-12 rounded-full border-2 border-[#181818] bg-[#FF4F00] shadow-[2px_2px_0px_#181818] cursor-pointer flex items-center justify-center focus:outline-none hover:brightness-105 transition-[filter]"
+                className="relative w-12 h-12 rounded-full border-2 border-[#181818] bg-[#FF4F00] shadow-[2px_2px_0px_#181818] dark:shadow-[2px_2px_0px_#000000] cursor-pointer flex items-center justify-center focus:outline-none hover:brightness-105 transition-[filter]"
               >
                 {/* Corona rotante con pallino bianco allineato agli stessi angoli (180°, 300°, 420°) */}
                 <span
@@ -406,7 +406,7 @@ export default function ProjectArchive() {
                     handleOpenProject(project, e.currentTarget);
                   }
                 }}
-                className={`group relative border-2 border-[#181818] bg-[#F7F7F5] hover:bg-white dark:hover:bg-[#262624] hover:border-[#FF4F00] hover:shadow-[4px_4px_0px_#FF4F00] te-shadow cursor-pointer flex flex-col justify-between overflow-hidden transition-[background-color,border-color,box-shadow] duration-200 ${
+                className={`group relative border-2 border-[#181818] bg-[#F7F7F5] hover:bg-white dark:hover:bg-[#252523] hover:border-[#FF4F00] hover:shadow-[4px_4px_0px_#FF4F00] dark:hover:shadow-[4px_4px_0px_#000000] te-shadow cursor-pointer flex flex-col justify-between overflow-hidden transition-[background-color,border-color,box-shadow] duration-200 ${
                   isCurrentlyOpen ? 'invisible' : 'visible'
                 }`}
               >

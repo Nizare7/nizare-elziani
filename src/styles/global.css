@@ -38,54 +38,71 @@
     background-color: #F6F7F5 !important;
   }
 
-  /* Dark Mode: Conversione globale di tutti i pannelli, tasti e bordi */
+  /* =========================================================
+     DARK MODE: Teenage Engineering Anodized Graphite (EP-133 / TX-6)
+     ========================================================= */
   html.dark body {
-    background-color: #111111;
-    color: #F0F0EC;
+    background-color: #121314;
+    color: #F2F2EE;
     background-image: 
-      radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
-      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 4px 4px, 24px 24px, 24px 24px;
   }
 
+  /* Chassis principali (alluminio anodizzato antracite) */
   html.dark .bg-\[\#F7F7F5\] {
-    background-color: #1C1C1B !important;
+    background-color: #1E2022 !important;
   }
 
+  /* Keycap / Tasti fisici (ABS grigio-ardesia stile EP-133) */
   html.dark .bg-white {
-    background-color: #2A2A28 !important;
-    color: #F0F0EC !important;
+    background-color: #2C2E31 !important;
+    color: #F2F2EE !important;
   }
 
   html.dark .hover\:bg-\[\#EAEAE6\]:hover {
-    background-color: #363633 !important;
+    background-color: #373A3E !important;
   }
 
+  /* Bordi strutturali (senza !important così gli hover:border-[#FF4F00] funzionano!) */
   html.dark .border-\[\#181818\] {
-    border-color: #464642 !important;
+    border-color: #484B50;
   }
 
   html.dark .border-\[\#181818\]\/20 {
-    border-color: rgba(240, 240, 236, 0.15) !important;
+    border-color: rgba(242, 242, 238, 0.14);
   }
 
   html.dark .border-\[\#181818\]\/15 {
-    border-color: rgba(240, 240, 236, 0.12) !important;
+    border-color: rgba(242, 242, 238, 0.11);
   }
 
   html.dark .border-\[\#181818\]\/10 {
-    border-color: rgba(240, 240, 236, 0.08) !important;
+    border-color: rgba(242, 242, 238, 0.08);
   }
 
+  /* Tipografia & Serigrafia */
   html.dark .text-\[\#181818\],
   html.dark .text-\[\#181818\]\/85 {
-    color: #F0F0EC !important;
+    color: #F2F2EE !important;
   }
 
   html.dark .text-\[\#6E6E6A\] {
-    color: #9A9A94 !important;
+    color: #9B9FA6 !important;
   }
+
+  /* Moduli e badge scuri (MOD-01, DATABASE // 02) */
+  html.dark .bg-\[\#181818\]:not(.te-key) {
+    background-color: #111214 !important;
+  }
+}
+
+/* Assicura che ogni contorno arancione in hover/focus vinca sempre anche in Dark Mode */
+html.dark .hover\:border-\[\#FF4F00\]:hover,
+html.dark .focus\:border-\[\#FF4F00\]:focus {
+  border-color: #FF4F00 !important;
 }
 
 /* Scocca hardware con filo di luce superiore */
@@ -97,8 +114,8 @@
 
 html.dark .te-shadow {
   box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    3px 3px 0px #000000;
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    3px 3px 0px #070708;
 }
 
 /* Card progetto con bordo che si illumina in arancione al passaggio */
@@ -118,6 +135,7 @@ html.dark .te-shadow {
 }
 
 html.dark .te-lcd {
+  background-color: #131A13 !important;
   box-shadow: 
     inset 0 2px 8px rgba(0, 0, 0, 0.95),
     0 1px 0 rgba(255, 255, 255, 0.07);
@@ -141,10 +159,10 @@ html.dark .te-lcd {
 html.dark .te-key {
   box-shadow: 
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    3px 3px 0px #000000;
+    3px 3px 0px #070708;
 }
 
-/* Calibrazione specifica per i tasti NERI (es. ALL PROJECTS, tab attive) */
+/* Tasti ATTIVI / SCURI (01.INDEX, 02.ARCHIVE, ALL PROJECTS) */
 .te-key.bg-\[\#181818\] {
   background-color: #262729 !important;
   box-shadow: 
@@ -152,14 +170,17 @@ html.dark .te-key {
     3px 3px 0px #121212 !important;
 }
 
+/* In Dark Mode i tasti attivi diventano avorio caldo EP-133 con testo scuro */
 html.dark .te-key.bg-\[\#181818\] {
-  background-color: #161719 !important;
+  background-color: #EAEAE4 !important;
+  color: #141413 !important;
+  border-color: #EAEAE4;
   box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    3px 3px 0px #000000 !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    3px 3px 0px #070708 !important;
 }
 
-/* Calibrazione specifica per i tasti ARANCIONI (es. EMAIL, tasto attivo SkillPad) */
+/* Tasti ARANCIONI (EMAIL, tasto attivo SkillPad) */
 .te-key.bg-\[\#FF4F00\] {
   background-color: #FF4F00 !important;
   box-shadow: 
@@ -169,13 +190,15 @@ html.dark .te-key.bg-\[\#181818\] {
 
 html.dark .te-key.bg-\[\#FF4F00\] {
   background-color: #FF4F00 !important;
+  color: #FFFFFF !important;
   box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    3px 3px 0px #000000 !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    3px 3px 0px #070708 !important;
 }
 
-/* Hover su tutti i tasti */
-.te-key:hover {
+/* Hover: contorno Signal Orange su TUTTI i tasti in Light e Dark Mode */
+.te-key:hover,
+html.dark .te-key:hover {
   border-color: #FF4F00 !important;
 }
 
@@ -185,10 +208,11 @@ html.dark .te-key.bg-\[\#FF4F00\] {
 }
 
 html.dark .te-key.bg-\[\#FF4F00\]:hover {
-  border-color: #F0F0EC !important;
+  background-color: #FF621A !important;
+  border-color: #F2F2EE !important;
 }
 
-/* Corsa meccanica al click (identica per bianchi, neri e arancioni) */
+/* Corsa meccanica al click */
 .te-key:active {
   transform: translate(3px, 3px);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35) !important;
@@ -196,7 +220,7 @@ html.dark .te-key.bg-\[\#FF4F00\]:hover {
 
 html.dark .te-key:active {
   transform: translate(3px, 3px);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75) !important;
 }
 
 /* Griglia speaker micro-forata stile OP-1 / EP-133 */
@@ -207,33 +231,43 @@ html.dark .te-key:active {
 }
 
 html.dark .te-speaker-grid {
-  background-image: radial-gradient(#F0F0EC 1.15px, transparent 1.15px);
+  background-image: radial-gradient(#F2F2EE 1.15px, transparent 1.15px);
   background-size: 5px 5px;
-  opacity: 0.25;
+  opacity: 0.28;
 }
 
-/* LED Tasti SkillPad (Solo se NON selezionato: Hover arancione leggero -> Pressione arancione forte) */
+/* =========================================================
+   LED TASTI SKILLPAD (Comportamento identico Light & Dark)
+   - Non selezionato: spento -> hover arancione -> press arancione acceso
+   - Selezionato: sempre verde #88FF88 (anche in hover e press)
+   ========================================================= */
 .te-pad-led {
   background-color: rgba(24, 24, 24, 0.2);
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 html.dark .te-pad-led {
-  background-color: rgba(240, 240, 236, 0.2);
+  background-color: #141517;
+  border-color: #5A5E64 !important;
 }
 
-.group:hover .te-pad-led:not(.is-selected) {
-  background-color: rgba(255, 79, 0, 0.5);
+.group:hover .te-pad-led:not(.is-selected),
+html.dark .group:hover .te-pad-led:not(.is-selected) {
+  background-color: rgba(255, 79, 0, 0.55);
 }
 
-.group:active .te-pad-led:not(.is-selected) {
+.group:active .te-pad-led:not(.is-selected),
+html.dark .group:active .te-pad-led:not(.is-selected) {
   background-color: #FF4F00 !important;
   box-shadow: 0 0 6px #FF4F00 !important;
 }
 
-.te-pad-led.is-selected {
-  background-color: #88FF88;
-  box-shadow: 0 0 5px #88FF88;
+.te-pad-led.is-selected,
+html.dark .te-pad-led.is-selected,
+.group:hover .te-pad-led.is-selected,
+.group:active .te-pad-led.is-selected {
+  background-color: #88FF88 !important;
+  box-shadow: 0 0 5px #88FF88 !important;
 }
 
 /* Impronta circolare incisa stile keycap OP-1 sui tasti SkillPad */
@@ -256,8 +290,8 @@ html.dark .te-pad-led {
 }
 
 html.dark .te-keycap-dish::after {
-  border-color: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.3);
 }
 
 .te-keycap-dish.bg-\[\#FF4F00\]::after {
