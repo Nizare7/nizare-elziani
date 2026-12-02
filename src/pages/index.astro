@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import SkillPad from '../components/SkillPad';
 import { TorxScrew, UsbCIcon } from '../components/HardwareIcons';
 import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'lucide-react';
+import { TRANSLATIONS } from '../i18n/translations';
+
+const t = TRANSLATIONS.en;
 ---
 
 <Layout title="Nizare Elziani // Software, AI & HPC Engineer">
@@ -38,11 +41,14 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           <span class="text-[#FF4F00]">M.SC. HIGH PERFORMANCE ENGINEERING</span>
           <span class="text-[#6E6E6A]">// POLIMI</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-4 uppercase">
-          Software, AI &amp; HPC Engineer.
+        <h1
+          data-i18n="hero.title"
+          class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-4 uppercase"
+        >
+          {t.hero.title}
         </h1>
         <p class="text-sm sm:text-base text-[#181818]/85 leading-relaxed mb-6">
-          Neolaureato magistrale al <strong>Politecnico di Milano</strong> (107/110) con background in Computer Science Engineering (101/110). Progetto sistemi software scalabili, pipeline di Deep Learning &amp; Computer Vision e soluzioni ottimizzate ad alte prestazioni.
+          <span data-i18n="hero.bioPrefix">{t.hero.bioPrefix}</span><strong data-i18n="hero.bioUni">{t.hero.bioUni}</strong><span data-i18n="hero.bioSuffix">{t.hero.bioSuffix}</span>
         </p>
       </div>
 
@@ -52,7 +58,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           href="/archive"
           class="group font-mono text-xs sm:text-sm font-bold px-4 py-2.5 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-2"
         >
-          <span>ALL PROJECTS</span>
+          <span data-i18n="hero.allProjects">{t.hero.allProjects}</span>
           <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
         </a>
         <a
@@ -105,11 +111,14 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
             <span class="font-mono text-xs text-[#6E6E6A]">HIGH PERFORMANCE COMPUTING // 2025-2026</span>
           </div>
 
-          <h3 class="text-xl sm:text-2xl font-bold mb-2">
-            Titolo della tua Tesi Magistrale (da personalizzare)
+          <h3 data-i18n="projects.mod01Title" class="text-xl sm:text-2xl font-bold mb-2">
+            {t.projects.mod01Title}
           </h3>
-          <p class="text-sm sm:text-base text-[#181818]/85 mb-4 leading-relaxed max-w-3xl">
-            Breve descrizione tecnica del problema affrontato, dell'architettura parallela/ottimizzata sviluppata e dello speedup o risultato ottenuto rispetto alla baseline.
+          <p
+            data-i18n="projects.mod01Desc"
+            class="text-sm sm:text-base text-[#181818]/85 mb-4 leading-relaxed max-w-3xl"
+          >
+            {t.projects.mod01Desc}
           </p>
         </div>
 
@@ -125,7 +134,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
             href="/archive"
             class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1"
           >
-            <span>READ SPECS</span>
+            <span data-i18n="projects.mod01Cta">{t.projects.mod01Cta}</span>
             <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
           </a>
         </div>
@@ -144,8 +153,8 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           <h3 class="text-lg sm:text-xl font-bold mb-2">
             ANNs &amp; Deep Learning Suite
           </h3>
-          <p class="text-sm text-[#181818]/85 mb-4 leading-relaxed">
-            Due challenge progettuali sviluppate al Politecnico di Milano focalizzate su Image Classification, architetture CNN/Transfer Learning e Time-Series Forecasting.
+          <p data-i18n="projects.mod02Desc" class="text-sm text-[#181818]/85 mb-4 leading-relaxed">
+            {t.projects.mod02Desc}
           </p>
         </div>
 
@@ -161,7 +170,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
             href="/archive"
             class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1"
           >
-            <span>DETAILS</span>
+            <span data-i18n="projects.mod02Cta">{t.projects.mod02Cta}</span>
             <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
           </a>
         </div>
@@ -180,8 +189,8 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           <h3 class="text-lg sm:text-xl font-bold mb-2">
             MyShelfie — Distributed Multiplayer
           </h3>
-          <p class="text-sm text-[#181818]/85 mb-4 leading-relaxed">
-            Implementazione ingegnerizzata completa in Java con architettura MVC, comunicazione di rete doppia (Socket &amp; RMI), supporto multi-partita, CLI e GUI JavaFX.
+          <p data-i18n="projects.mod03Desc" class="text-sm text-[#181818]/85 mb-4 leading-relaxed">
+            {t.projects.mod03Desc}
           </p>
         </div>
 
@@ -197,7 +206,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
             href="/archive"
             class="group font-mono text-xs font-bold px-3 py-1.5 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1"
           >
-            <span>DETAILS</span>
+            <span data-i18n="projects.mod03Cta">{t.projects.mod03Cta}</span>
             <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4F00]" />
           </a>
         </div>
@@ -207,7 +216,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
 
   <!-- SEZIONE EDUCATION & CALLOUT ARCHIVIO -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-<!-- Spec Sheet Formazione (7 colonne) -->
+    <!-- Spec Sheet Formazione (7 colonne) -->
     <div class="relative lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-6 te-shadow">
       {/* 4 Viti Torx agli angoli della scocca */}
       <TorxScrew className="absolute top-1.5 left-1.5" />
@@ -232,8 +241,12 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
         <div class="space-y-4 font-mono text-xs sm:text-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#181818]/10">
             <div>
-              <span class="font-bold block text-[#181818]">M.Sc. in High Performance Computing Engineering</span>
-              <span class="text-xs text-[#6E6E6A]">HPC, Parallel &amp; Distributed Systems, AI</span>
+              <span data-i18n="education.mscTitle" class="font-bold block text-[#181818]">
+                {t.education.mscTitle}
+              </span>
+              <span data-i18n="education.mscSub" class="text-xs text-[#6E6E6A]">
+                {t.education.mscSub}
+              </span>
             </div>
             <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center shrink-0">
               107 / 110
@@ -242,8 +255,12 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div>
-              <span class="font-bold block text-[#181818]">B.Sc. in Computer Science Engineering</span>
-              <span class="text-xs text-[#6E6E6A]">Ingegneria Informatica</span>
+              <span data-i18n="education.bscTitle" class="font-bold block text-[#181818]">
+                {t.education.bscTitle}
+              </span>
+              <span data-i18n="education.bscSub" class="text-xs text-[#6E6E6A]">
+                {t.education.bscSub}
+              </span>
             </div>
             <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center shrink-0">
               101 / 110
@@ -253,7 +270,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
       </div>
     </div>
 
-<!-- Modulo Accesso Archivio Completo (5 colonne) -->
+    <!-- Modulo Accesso Archivio Completo (5 colonne) -->
     <a
       href="/archive"
       class="lg:col-span-5 border-2 border-[#181818] bg-[#181818] text-white p-5 te-key flex flex-col justify-between group"
@@ -269,11 +286,11 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
       </div>
 
       <div class="my-4">
-        <h3 class="text-xl sm:text-2xl font-bold uppercase mb-1">
-          Explore Full Project Archive
+        <h3 data-i18n="archiveCard.title" class="text-xl sm:text-2xl font-bold uppercase mb-1">
+          {t.archiveCard.title}
         </h3>
-        <p class="font-mono text-xs text-white/75">
-          Tutti i progetti universitari e indipendenti filtrabili per categoria.
+        <p data-i18n="archiveCard.desc" class="font-mono text-xs text-white/75">
+          {t.archiveCard.desc}
         </p>
       </div>
 

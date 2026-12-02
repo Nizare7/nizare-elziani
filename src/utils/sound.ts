@@ -23,7 +23,7 @@ class MechanicalSoundEngine {
 
   private getNoiseBuffer(ctx: AudioContext): AudioBuffer {
     if (this.noiseBuffer) return this.noiseBuffer;
-    const bufferSize = Math.floor(ctx.sampleRate * 0.05);
+    const bufferSize = Math.floor(ctx.sampleRate * 0.08);
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
     for (let i = 0; i < bufferSize; i++) {
@@ -161,6 +161,70 @@ class MechanicalSoundEngine {
       toneOsc.stop(now + 0.085);
       punchOsc.start(now);
       punchOsc.stop(now + 0.035);
+    } catch {
+      // Ignora errori se bloccato dal browser
+    }
+  }
+
+// 4a. Push-Encoder: pressione sull'asse (onPointerDown)
+  public playKnobPress() {
+    if (!this.enabled) return;
+    try {
+      const ctx = this.getContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(310, now);
+      osc.frequency.exponentialRampToValueAtTime(90, now + 0.018);
+
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.022);
+    } catch {
+      // Ignora errori se bloccato dal browser
+    }
+  }
+
+  // 4b. Push-Encoder: scatti della ghiera che ruota al rilascio (onClick)
+  public playKnobRotate(toIt: boolean) {
+    if (!this.enabled) return;
+    try {
+      const ctx = this.getContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const offsets = [0, 0.022, 0.046];
+      const baseFreq = toIt ? 1100 : 1380;
+      const step = toIt ? 140 : -140;
+
+      offsets.forEach((offset, i) => {
+        const t = now + offset;
+        const isLast = i === offsets.length - 1;
+        const freq = baseFreq + i * step;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.45, t + (isLast ? 0.016 : 0.01));
+
+        gain.gain.setValueAtTime(isLast ? 0.16 : 0.09, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + (isLast ? 0.018 : 0.011));
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.02);
+      });
     } catch {
       // Ignora errori se bloccato dal browser
     }

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Volume2, VolumeX, Check, Copy, Sun, Moon } from 'lucide-react';
 import { sfx } from '../utils/sound';
 import { TorxScrew, AudioJackIcon } from './HardwareIcons';
+import { TRANSLATIONS, getStoredLang, type Lang } from '../i18n/translations';
 
 interface NavbarProps {
   currentPath: string;
@@ -11,10 +12,15 @@ export default function Navbar({ currentPath }: NavbarProps) {
   const [sfxOn, setSfxOn] = useState(false);
   const [copied, setCopied] = useState(false);
   const [dark, setDark] = useState(false);
+  const [lang, setLang] = useState<Lang>('en');
+  const [knobTurns, setKnobTurns] = useState(0);
 
   useEffect(() => {
     setSfxOn(sfx.isEnabled());
     setDark(document.documentElement.classList.contains('dark'));
+    const initialLang = getStoredLang();
+    setLang(initialLang);
+    setKnobTurns(initialLang === 'it' ? 1 : 0);
 
     const handleGlobalKeyPress = (e: PointerEvent) => {
       const target = e.target as HTMLElement | null;
@@ -35,6 +41,17 @@ export default function Navbar({ currentPath }: NavbarProps) {
     localStorage.setItem('te-theme', nextDark ? 'dark' : 'light');
   };
 
+  const handleRotateLang = () => {
+    const nextLang: Lang = lang === 'en' ? 'it' : 'en';
+    sfx.playKnobRotate(nextLang === 'it');
+    setLang(nextLang);
+    setKnobTurns((prev) => prev + 1);
+    localStorage.setItem('te-lang', nextLang);
+    document.documentElement.lang = nextLang;
+    document.documentElement.dataset.lang = nextLang;
+    window.dispatchEvent(new CustomEvent('te-lang-change', { detail: { lang: nextLang } }));
+  };
+
   const handleToggleSfx = () => {
     setSfxOn(sfx.toggle());
   };
@@ -49,6 +66,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
 
   const isHome = currentPath === '/';
   const isArchive = currentPath.startsWith('/archive');
+  const t = TRANSLATIONS[lang].nav;
 
   return (
     <header className="relative mb-8 border-2 border-[#181818] bg-[#F7F7F5] px-4 py-3.5 sm:px-5 sm:py-4 te-shadow">
@@ -78,7 +96,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
           </div>
         </a>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <a
             href="/"
             className={`font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] font-medium te-key ${
@@ -101,6 +119,38 @@ export default function Navbar({ currentPath }: NavbarProps) {
             02.ARCHIVE
           </a>
 
+          {/* Push-Encoder Rotativo per Lingua (EN / IT) */}
+          <button
+            type="button"
+            data-sfx="custom"
+            onPointerDown={() => sfx.playKnobPress()}
+            onClick={handleRotateLang}
+            title={t.langSwitch}
+            aria-label={`${t.langSwitch} (${lang.toUpperCase()})`}
+            className="group relative w-8 h-8 rounded-full border border-[#181818] bg-[#ECEEEB] dark:bg-[#2A2A28] shadow-[1px_1px_0px_#181818] dark:shadow-[1px_1px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:scale-[0.94] active:shadow-none flex items-center justify-center cursor-pointer transition-[transform,border-color] duration-75 hover:border-[#FF4F00]"
+          >
+            {/* Ghiera rotante con tacca indicatrice arancione stile OP-1 */}
+            <span
+              style={{ transform: `rotate(${knobTurns * 180}deg)` }}
+              className="absolute inset-0 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
+            >
+              {/* Tacca arancione principale */}
+              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-1 h-1.5 rounded-full bg-[#FF4F00]" />
+              {/* Tacca opposta */}
+              <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#181818]/30 dark:bg-white/30" />
+            </span>
+
+            {/* Anello interno incassato */}
+            <span className="w-5 h-5 rounded-full border border-[#181818]/25 dark:border-white/15 flex items-center justify-center">
+              <span
+                key={lang}
+                className="font-mono text-[9px] font-bold tracking-tighter text-[#181818] dark:text-[#F5F5F3] leading-none animate-[spin_0.22s_ease-out]"
+              >
+                {lang.toUpperCase()}
+              </span>
+            </span>
+          </button>
+
           {/* Interruttore Slider Meccanico Chiaro / Scuro */}
           <button
             type="button"
@@ -108,7 +158,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
             aria-checked={dark}
             data-sfx="custom"
             onClick={handleToggleTheme}
-            title={dark ? 'Passa a tema Chiaro' : 'Passa a tema Scuro'}
+            title={dark ? t.themeToLight : t.themeToDark}
             className="relative w-13 h-7.5 rounded-full border border-[#181818] bg-[#C7C9C3] dark:bg-[#141413] px-2 flex items-center justify-between cursor-pointer shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)] transition-colors hover:border-[#FF4F00]"
           >
             <span className="w-1 h-1 rounded-full bg-[#181818]/35 dark:bg-white/25" />
@@ -132,8 +182,8 @@ export default function Navbar({ currentPath }: NavbarProps) {
             type="button"
             data-sfx="custom"
             onClick={handleToggleSfx}
-            title="Attiva/Disattiva suoni meccanici"
-            aria-label="Toggle audio"
+            title={t.toggleAudio}
+            aria-label={t.toggleAudio}
             className={`relative w-8 h-8 rounded-full border border-[#181818] flex items-center justify-center cursor-pointer te-key ${
               sfxOn ? 'bg-[#181818] text-[#88FF88]' : 'bg-white text-[#6E6E6A]'
             }`}
@@ -147,7 +197,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
             className="font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] bg-[#FF4F00] text-white font-bold flex items-center gap-1.5 cursor-pointer te-key"
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            <span>{copied ? 'COPIED' : 'EMAIL'}</span>
+            <span>{copied ? t.copied : t.email}</span>
           </button>
         </div>
       </div>
