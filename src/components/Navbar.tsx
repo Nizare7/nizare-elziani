@@ -69,7 +69,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
 
       <div className="flex flex-wrap items-center justify-between gap-4 px-1.5">
         <a
-          href="/"
+          href={import.meta.env.BASE_URL}
           onPointerDown={() => sfx.playClick(400)}
           className="flex items-center gap-3 group"
         >
@@ -89,7 +89,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className={`font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] font-medium te-key ${
               isHome
                 ? 'bg-[#181818] text-white'
@@ -100,7 +100,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
           </a>
 
           <a
-            href="/archive"
+            href={`${import.meta.env.BASE_URL}archive`}
             className={`font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] font-medium te-key ${
               isArchive
                 ? 'bg-[#181818] text-white'
