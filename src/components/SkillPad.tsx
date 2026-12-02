@@ -7,7 +7,7 @@ interface SkillNode {
   id: string;
   label: string;
   freq: number;
-  bars: number;
+  modsCount: string;
   category: string;
   tools: string;
   context: {
@@ -19,110 +19,110 @@ interface SkillNode {
 const SKILLS: SkillNode[] = [
   {
     id: '01',
-    label: 'HPC / PAR',
+    label: 'HPC / COMP',
     freq: 320,
-    bars: 5,
+    modsCount: '04',
     category: 'HPC & COMPILERS',
-    tools: 'MLIR / LLVM, RISC-V, CUDA, MPI, OpenMP',
+    tools: 'MPI, OpenMP, CUDA, MLIR, LLVM, RISC-V, Profiling',
     context: {
-      en: 'GAP9 Multicore Thesis & Parallel Computing',
-      it: 'Tesi Multicore GAP9 & Parallel Computing',
+      en: 'MLIR compiler for the 8-core GAP9 cluster (MSc thesis); FEM & Navier-Stokes solvers',
+      it: 'Compilatore MLIR per cluster 8-core GAP9 (tesi); solver FEM & Navier-Stokes',
     },
   },
   {
     id: '02',
-    label: 'AI / DL',
+    label: 'ML / DATA',
     freq: 360,
-    bars: 5,
-    category: 'AI & DEEP LEARNING',
-    tools: 'PyTorch, TensorFlow, Keras, Optuna',
+    modsCount: '02',
+    category: 'ML & DATA ANALYSIS',
+    tools: 'scikit-learn, pandas, NumPy, Matplotlib, Optuna',
     context: {
-      en: 'ConvNeXt, Custom U-Net & Spatial Attention',
-      it: 'ConvNeXt, U-Net Custom & Spatial Attention',
+      en: 'Classical ML pipelines, feature engineering & Reddit subreddit clustering',
+      it: 'Pipeline ML classiche, feature engineering & clustering subreddit Reddit',
     },
   },
   {
     id: '03',
-    label: 'NLP / LLM',
+    label: 'DEEP LEARN',
     freq: 400,
-    bars: 5,
-    category: 'NLP & VISION',
-    tools: 'Hugging Face, LLMs, RAG, OpenCV, Whisper',
+    modsCount: '02',
+    category: 'NEURAL NETS & VISION',
+    tools: 'PyTorch, TensorFlow, Keras, OpenCV',
     context: {
-      en: 'Semantic Clustering, BM25 & RoBERTa',
-      it: 'Clustering Semantico, BM25 & RoBERTa',
+      en: 'ConvNeXt blood-cell classification (90%) & Attention U-Net (3rd on leaderboard)',
+      it: 'Classificazione cellule ematiche ConvNeXt (90%) & Attention U-Net (3° in classifica)',
     },
   },
   {
     id: '04',
-    label: 'SYSTEMS',
+    label: 'NLP / LLMS',
     freq: 440,
-    bars: 5,
-    category: 'CORE LANGUAGES',
-    tools: 'C, C++, Python, Java, TypeScript, Bash',
+    modsCount: '01',
+    category: 'NLP, RAG & SPEECH',
+    tools: 'Hugging Face, SentenceTransformers, RoBERTa, RAG, BM25, Whisper',
     context: {
-      en: 'Low-Level Optimization & OOP Architecture',
-      it: 'Ottimizzazione Low-Level & Architettura OOP',
+      en: 'RAG system with voice interface & 7 quantized LLMs evaluated via few-shot prompting',
+      it: 'Sistema RAG con interfaccia vocale & 7 LLM quantizzati valutati con few-shot prompting',
     },
   },
   {
     id: '05',
-    label: 'BACKEND',
+    label: 'SWE / ARCH',
     freq: 480,
-    bars: 4,
-    category: 'BACKEND & WEB',
-    tools: 'Node.js, REST, RMI / Sockets, JavaFX',
+    modsCount: '04',
+    category: 'SOFTWARE ENGINEERING',
+    tools: 'Java, C, C++, MVC, Design Patterns, UML, JUnit, Google Test',
     context: {
-      en: 'Distributed Multiplayer & Web Applications',
-      it: 'Sistemi Multiplayer Distribuiti & Web App',
+      en: 'MyShelfie multiplayer game (RMI/Sockets), Eco-City RASD/DD & EV planner in C',
+      it: 'MyShelfie multiplayer (RMI/Socket), RASD/DD Eco-City Commute & planner EV in C',
     },
   },
   {
     id: '06',
-    label: 'DATA / DB',
+    label: 'BACK / DB',
     freq: 520,
-    bars: 4,
-    category: 'SQL & NOSQL',
-    tools: 'PostgreSQL, MySQL, Redis, MongoDB, Neo4j',
+    modsCount: '03',
+    category: 'BACKEND & DATA STORES',
+    tools: 'Node.js, TypeScript, JS, HTML/CSS, PostgreSQL, Redis, MongoDB, Cassandra, Neo4j, Elasticsearch',
     context: {
-      en: 'Relational, Document, Graph & Elasticsearch',
-      it: 'Database Relazionali, Documentali, Grafo & Search',
+      en: 'Kickstarter 20k Elasticsearch analytics, lazyqrcode & portfolio web engineering',
+      it: 'Analytics Elasticsearch su 20k campagne Kickstarter, lazyqrcode & ingegneria web portfolio',
     },
   },
   {
     id: '07',
-    label: 'IOT / EMB',
+    label: 'DEVOPS',
     freq: 560,
-    bars: 4,
-    category: 'IOT & EMBEDDED',
-    tools: 'ESP32, MQTT, CoAP, LoRaWAN, Node-RED',
+    modsCount: '02',
+    category: 'DEVOPS & HPC CLUSTERS',
+    tools: 'Docker, Singularity, GitHub Actions, SLURM, CMake, Linux',
     context: {
-      en: 'Energy-Aware Nodes, Wokwi & Wireshark',
-      it: 'Nodi Energy-Aware, Wokwi & Wireshark',
+      en: 'Automated git-push-to-SLURM pipeline on CINECA Galileo100 cluster',
+      it: 'Pipeline automatizzata git-push-to-SLURM sul cluster CINECA Galileo100',
     },
   },
   {
     id: '08',
-    label: 'DEVOPS',
+    label: 'IOT / EMB',
     freq: 600,
-    bars: 5,
-    category: 'DEVOPS & CLUSTER',
-    tools: 'Docker, Singularity, GitHub Actions, SLURM',
+    modsCount: '01',
+    category: 'IOT & EMBEDDED',
+    tools: 'ESP32, MQTT, CoAP, LoRaWAN, Node-RED, Wireshark',
     context: {
-      en: 'CI/CD Pipelines & CINECA Galileo100',
-      it: 'Pipeline CI/CD & Cluster CINECA Galileo100',
+      en: 'Energy-aware ESP32 node (Wokwi) & LoRaWAN simulations across 4 projects',
+      it: 'Nodo ESP32 energy-aware (Wokwi) & simulazioni LoRaWAN su 4 progetti',
     },
   },
   {
     id: '09',
-    label: 'DATA SCI',
+    label: 'DISTRIB',
     freq: 640,
-    bars: 4,
-    category: 'DATA & TESTING',
-    tools: 'NumPy, Pandas, scikit-learn, Google Test',
+    modsCount: '03',
+    category: 'DISTRIBUTED & CLOUD',
+    tools: 'Distributed Systems, Cloud Computing, Computing Infrastructures, Data Centers',
     context: {
-      en: 'Statistical Modeling, CMake & JUnit',
-      it: 'Modellazione Statistica, CMake & JUnit',
+      en: 'Three-tier & Kappa architecture for Eco-City Commute; MPI jobs on Galileo100',
+      it: 'Architettura Three-tier & Kappa per Eco-City Commute; job MPI su Galileo100',
     },
   },
 ];
@@ -146,7 +146,7 @@ export default function SkillPad() {
   }, []);
 
   return (
-    <div className="relative border-2 border-[#181818] bg-[#F7F7F5] p-4 sm:p-5 te-shadow flex flex-col justify-between">
+    <div className="relative h-full border-2 border-[#181818] bg-[#F7F7F5] p-4 sm:p-5 te-shadow flex flex-col justify-between">
       {/* 4 Viti Torx agli angoli della scocca */}
       <TorxScrew className="absolute top-1.5 left-1.5" />
       <TorxScrew className="absolute top-1.5 right-1.5" />
@@ -164,45 +164,43 @@ export default function SkillPad() {
         <UartIcon />
       </div>
 
-      {/* Display LCD Strumentale Incassato */}
-      <div className="bg-[#1A211A] border-2 border-[#181818] p-3 mb-4 font-mono text-[#88FF88] min-h-[88px] flex flex-col justify-between te-lcd">
-        <div className="flex justify-between items-center text-[10px] sm:text-[11px] border-b border-[#88FF88]/20 pb-1">
-          <div className="flex items-center gap-1.5">
-            <span className="px-1 bg-[#88FF88] text-[#1A211A] font-bold leading-tight">
+      {/* Display LCD Strumentale Incassato ad altezza fissa */}
+      <div className="bg-[#1A211A] border-2 border-[#181818] p-3.5 mb-4 font-mono text-[#88FF88] h-[168px] sm:h-[154px] flex flex-col justify-between te-lcd">
+        {/* Riga telemetria superiore */}
+        <div className="flex justify-between items-center text-[10px] sm:text-[11px] border-b border-[#88FF88]/20 pb-1.5 gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="px-1 bg-[#88FF88] text-[#1A211A] font-bold leading-tight shrink-0">
               CH.{active.id}
             </span>
-            <span className="opacity-90 font-bold tracking-wide">{active.category}</span>
+            <span className="opacity-95 font-bold tracking-wide truncate">
+              {active.category}
+            </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <span className="opacity-70 hidden sm:inline">{active.freq}HZ</span>
-            <div className="flex items-center gap-0.5" aria-hidden="true">
-              {[1, 2, 3, 4, 5].map((level) => (
-                <span
-                  key={level}
-                  className={`w-1 h-2.5 ${
-                    level <= active.bars ? 'bg-[#88FF88]' : 'bg-[#88FF88]/20'
-                  }`}
-                />
-              ))}
-            </div>
+            <span className="px-1 border border-[#88FF88]/40 text-[9px] leading-tight">
+              MODS:{active.modsCount}
+            </span>
           </div>
         </div>
 
-        <div className="text-sm sm:text-base font-bold tracking-tight my-1.5">
+        {/* Lettura principale stack */}
+        <div className="text-xs sm:text-[13px] font-bold tracking-tight leading-snug my-1">
           {active.tools}
         </div>
 
-        <div className="flex items-center justify-between text-[11px] opacity-80">
-          <span className="truncate">&gt; {active.context[lang]}</span>
-          <span className="text-[9px] ml-2 shrink-0 flex items-center gap-1">
+        {/* Riga inferiore contesto */}
+        <div className="flex items-end justify-between text-[11px] opacity-85 gap-2 border-t border-[#88FF88]/15 pt-1.5">
+          <span className="leading-snug">&gt; {active.context[lang]}</span>
+          <span className="text-[9px] shrink-0 flex items-center gap-1 pb-0.5">
             <span className="inline-block w-1.5 h-1.5 bg-[#88FF88] animate-pulse" />
             OK
           </span>
         </div>
       </div>
 
-      {/* Griglia 3x3 Tasti Fisici con incavo OP-1 */}
+      {/* Griglia 3x3 Tasti Fisici con incavo OP-1 e tacca arancione fissa */}
       <div className="grid grid-cols-3 gap-2.5">
         {SKILLS.map((skill) => {
           const isSelected = active.id === skill.id;
@@ -237,6 +235,13 @@ export default function SkillPad() {
               <span className="leading-none w-full text-center relative z-10">
                 {skill.label}
               </span>
+
+              {/* Tacca arancione sotto il tasto (diventa bianca se selezionato) */}
+              <span
+                aria-hidden="true"
+                style={{ backgroundColor: isSelected ? '#FFFFFF' : '#FF4F00' }}
+                className="w-4 h-[2.5px] rounded-full mx-auto relative z-10 opacity-90"
+              />
             </button>
           );
         })}
