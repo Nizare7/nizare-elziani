@@ -22,11 +22,11 @@ const SKILLS: SkillNode[] = [
     label: 'HPC / PAR',
     freq: 320,
     bars: 5,
-    category: 'HIGH PERFORMANCE',
-    tools: 'C++, CUDA, OpenMP, MPI',
+    category: 'HPC & COMPILERS',
+    tools: 'MLIR / LLVM, RISC-V, CUDA, MPI, OpenMP',
     context: {
-      en: 'M.Sc. Thesis & Parallel Computing',
-      it: 'Tesi Magistrale & Parallel Computing',
+      en: 'GAP9 Multicore Thesis & Parallel Computing',
+      it: 'Tesi Multicore GAP9 & Parallel Computing',
     },
   },
   {
@@ -34,35 +34,35 @@ const SKILLS: SkillNode[] = [
     label: 'AI / DL',
     freq: 360,
     bars: 5,
-    category: 'DEEP LEARNING',
-    tools: 'Python, PyTorch, TensorFlow',
+    category: 'AI & DEEP LEARNING',
+    tools: 'PyTorch, TensorFlow, Keras, Optuna',
     context: {
-      en: 'ANNs & Deep Learning (2 Projects)',
-      it: 'ANNs & Deep Learning (2 Progetti)',
+      en: 'ConvNeXt, Custom U-Net & Spatial Attention',
+      it: 'ConvNeXt, U-Net Custom & Spatial Attention',
     },
   },
   {
     id: '03',
-    label: 'CV / IMG',
+    label: 'NLP / LLM',
     freq: 400,
-    bars: 4,
-    category: 'COMPUTER VISION',
-    tools: 'OpenCV, CNNs, Image Analysis',
+    bars: 5,
+    category: 'NLP & VISION',
+    tools: 'Hugging Face, LLMs, RAG, OpenCV, Whisper',
     context: {
-      en: 'Visual Recognition & Segmentation',
-      it: 'Riconoscimento Visivo & Segmentazione',
+      en: 'Semantic Clustering, BM25 & RoBERTa',
+      it: 'Clustering Semantico, BM25 & RoBERTa',
     },
   },
   {
     id: '04',
-    label: 'SWE / ARCH',
+    label: 'SYSTEMS',
     freq: 440,
     bars: 5,
-    category: 'SOFTWARE ENG',
-    tools: 'Java, MVC, Design Patterns, JUnit',
+    category: 'CORE LANGUAGES',
+    tools: 'C, C++, Python, Java, TypeScript, Bash',
     context: {
-      en: 'MyShelfie Distributed Board Game',
-      it: 'MyShelfie Gioco Distribuito Java',
+      en: 'Low-Level Optimization & OOP Architecture',
+      it: 'Ottimizzazione Low-Level & Architettura OOP',
     },
   },
   {
@@ -70,47 +70,47 @@ const SKILLS: SkillNode[] = [
     label: 'BACKEND',
     freq: 480,
     bars: 4,
-    category: 'BACKEND & API',
-    tools: 'REST, Socket/RMI, SQL/NoSQL',
+    category: 'BACKEND & WEB',
+    tools: 'Node.js, REST, RMI / Sockets, JavaFX',
     context: {
-      en: 'Client-Server & Multi-thread Systems',
-      it: 'Sistemi Client-Server & Multi-thread',
+      en: 'Distributed Multiplayer & Web Applications',
+      it: 'Sistemi Multiplayer Distribuiti & Web App',
     },
   },
   {
     id: '06',
-    label: 'DISTRIB',
+    label: 'DATA / DB',
     freq: 520,
     bars: 4,
-    category: 'DISTRIBUTED SYS',
-    tools: 'Cluster, Fault Tolerance, Concurrency',
+    category: 'SQL & NOSQL',
+    tools: 'PostgreSQL, MySQL, Redis, MongoDB, Neo4j',
     context: {
-      en: 'Polimi HPC Track',
-      it: 'Percorso HPC Politecnico di Milano',
+      en: 'Relational, Document, Graph & Elasticsearch',
+      it: 'Database Relazionali, Documentali, Grafo & Search',
     },
   },
   {
     id: '07',
-    label: 'EMBEDDED',
+    label: 'IOT / EMB',
     freq: 560,
-    bars: 3,
-    category: 'EMBEDDED & LOW-LVL',
-    tools: 'C, Linux Kernel, Memory Opt.',
+    bars: 4,
+    category: 'IOT & EMBEDDED',
+    tools: 'ESP32, MQTT, CoAP, LoRaWAN, Node-RED',
     context: {
-      en: 'Hardware-Aware Optimization',
-      it: 'Ottimizzazione Hardware-Aware',
+      en: 'Energy-Aware Nodes, Wokwi & Wireshark',
+      it: 'Nodi Energy-Aware, Wokwi & Wireshark',
     },
   },
   {
     id: '08',
     label: 'DEVOPS',
     freq: 600,
-    bars: 4,
-    category: 'DEVOPS & GIT',
-    tools: 'Docker, Linux, Git, CI/CD',
+    bars: 5,
+    category: 'DEVOPS & CLUSTER',
+    tools: 'Docker, Singularity, GitHub Actions, SLURM',
     context: {
-      en: 'Reproducible Environments & Pipelines',
-      it: 'Ambienti Riproducibili & Pipeline CI/CD',
+      en: 'CI/CD Pipelines & CINECA Galileo100',
+      it: 'Pipeline CI/CD & Cluster CINECA Galileo100',
     },
   },
   {
@@ -118,11 +118,11 @@ const SKILLS: SkillNode[] = [
     label: 'DATA SCI',
     freq: 640,
     bars: 4,
-    category: 'DATA SCIENCE',
-    tools: 'NumPy, Pandas, Scikit-Learn',
+    category: 'DATA & TESTING',
+    tools: 'NumPy, Pandas, scikit-learn, Google Test',
     context: {
-      en: 'Data Pipelines & Statistical Modeling',
-      it: 'Pipeline Dati & Modellazione Statistica',
+      en: 'Statistical Modeling, CMake & JUnit',
+      it: 'Modellazione Statistica, CMake & JUnit',
     },
   },
 ];
@@ -166,7 +166,6 @@ export default function SkillPad() {
 
       {/* Display LCD Strumentale Incassato */}
       <div className="bg-[#1A211A] border-2 border-[#181818] p-3 mb-4 font-mono text-[#88FF88] min-h-[88px] flex flex-col justify-between te-lcd">
-        {/* Riga telemetria superiore */}
         <div className="flex justify-between items-center text-[10px] sm:text-[11px] border-b border-[#88FF88]/20 pb-1">
           <div className="flex items-center gap-1.5">
             <span className="px-1 bg-[#88FF88] text-[#1A211A] font-bold leading-tight">
@@ -177,7 +176,6 @@ export default function SkillPad() {
 
           <div className="flex items-center gap-2">
             <span className="opacity-70 hidden sm:inline">{active.freq}HZ</span>
-            {/* Misuratore di livello a tacche */}
             <div className="flex items-center gap-0.5" aria-hidden="true">
               {[1, 2, 3, 4, 5].map((level) => (
                 <span
@@ -191,12 +189,10 @@ export default function SkillPad() {
           </div>
         </div>
 
-        {/* Lettura principale stack */}
         <div className="text-sm sm:text-base font-bold tracking-tight my-1.5">
           {active.tools}
         </div>
 
-        {/* Riga inferiore contesto */}
         <div className="flex items-center justify-between text-[11px] opacity-80">
           <span className="truncate">&gt; {active.context[lang]}</span>
           <span className="text-[9px] ml-2 shrink-0 flex items-center gap-1">

@@ -552,7 +552,7 @@ export default function ProjectArchive() {
                 </span>
 
                 <div className="flex items-center gap-2.5">
-                  {activeProject.repoUrl && (
+                  {activeProject.repoUrl ? (
                     <a
                       href={activeProject.repoUrl}
                       target="_blank"
@@ -562,6 +562,10 @@ export default function ProjectArchive() {
                       <FolderGit2 size={15} className="text-[#FF4F00]" />
                       <span>SOURCE</span>
                     </a>
+                  ) : (
+                    <span className="font-mono text-[11px] font-bold px-3 py-2 bg-white/60 text-[#6E6E6A] border border-[#181818]/30 inline-flex items-center gap-1.5">
+                      <span>PRIVATE_REPO</span>
+                    </span>
                   )}
                   {activeProject.demoUrl && (
                     <a

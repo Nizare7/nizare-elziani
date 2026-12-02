@@ -11,13 +11,12 @@ export function getStoredLang(): Lang {
 export const TRANSLATIONS = {
   en: {
     metaDescription:
-      'Nizare Elziani — Software, AI & High Performance Computing Engineer (Politecnico di Milano)',
+      'Nizare El Ziani — Software, AI & High Performance Computing Engineer (Politecnico di Milano)',
     nav: {
       themeToDark: 'Switch to Dark theme',
       themeToLight: 'Switch to Light theme',
       toggleAudio: 'Toggle mechanical sounds',
-      email: 'EMAIL',
-      copied: 'COPIED',
+      contact: 'LINKEDIN',
       langSwitch: 'Switch language (EN / IT)',
     },
     hero: {
@@ -26,73 +25,72 @@ export const TRANSLATIONS = {
       bioPrefix: 'M.Sc. graduate from ',
       bioUni: 'Politecnico di Milano',
       bioSuffix:
-        ' (107/110) with a B.Sc. in Computer Science Engineering (101/110). I design scalable software systems, Deep Learning & Computer Vision pipelines, and high-performance optimized solutions.',
+        ' (107/110) with a B.Sc. in Computer Engineering (101/110). Wide-ranging background across parallel, embedded and distributed systems, backend, DevOps, AI/ML, and data science.',
       allProjects: 'ALL PROJECTS',
     },
     projects: {
-      mod01Title: 'Master’s Thesis Title (to be customized)',
+      mod01Title: 'Automatic Tiling & Multicore Mapping for GEMM on GAP9 with MLIR',
       mod01Desc:
-        'Brief technical overview of the problem tackled, the parallel/optimized architecture developed, and the speedup or benchmark result achieved over the baseline.',
+        'M.Sc. Thesis in collaboration with EssilorLuxottica: MLIR-based compiler pipeline generating optimized multicore kernels for the 8-core RISC-V cluster of the GAP9 processor, benchmarked on GVSoC.',
       mod01Cta: 'READ SPECS',
       mod02Desc:
-        'Two engineering challenges developed at Politecnico di Milano focused on Image Classification, CNN/Transfer Learning architectures, and Time-Series Forecasting.',
+        'Two competitive Deep Learning challenges at Politecnico di Milano: 8-class blood-cell classification (ConvNeXt XLarge, MixUp/CutMix) and a custom U-Net with spatial attention for terrain segmentation (3rd on course leaderboard).',
       mod02Cta: 'DETAILS',
       mod03Desc:
-        'Full engineered Java implementation featuring MVC architecture, dual network communication (Socket & RMI), multi-game support, CLI, and JavaFX GUI.',
+        'Large-team Java implementation of the MyShelfie board game featuring strict MVC architecture, dual network layer (RMI & TCP Sockets), concurrent multi-match server, CLI, JavaFX GUI, and UML/sequence specs.',
       mod03Cta: 'DETAILS',
     },
     education: {
       mscTitle: 'M.Sc. in High Performance Computing Engineering',
-      mscSub: 'HPC, Parallel & Distributed Systems, AI',
-      bscTitle: 'B.Sc. in Computer Science Engineering',
-      bscSub: 'Politecnico di Milano // Ingegneria Informatica',
+      mscSub: 'Politecnico di Milano // Oct 2026 — MLIR/RISC-V Thesis w/ EssilorLuxottica',
+      bscTitle: 'B.Sc. in Computer Engineering',
+      bscSub: 'Politecnico di Milano // Sep 2023 — Ingegneria Informatica',
     },
     archiveCard: {
       title: 'Explore Full Project Archive',
-      desc: 'All university and independent engineering projects filterable by domain.',
+      desc: 'All university and independent engineering projects filterable by origin and keyword.',
     },
   },
   it: {
     metaDescription:
-      'Nizare Elziani — Software, AI & High Performance Computing Engineer (Politecnico di Milano)',
+      'Nizare El Ziani — Software, AI & High Performance Computing Engineer (Politecnico di Milano)',
     nav: {
       themeToDark: 'Passa a tema Scuro',
       themeToLight: 'Passa a tema Chiaro',
       toggleAudio: 'Attiva/Disattiva suoni meccanici',
-      email: 'EMAIL',
-      copied: 'COPIATO',
+      contact: 'LINKEDIN',
       langSwitch: 'Cambia lingua (EN / IT)',
     },
     hero: {
       status: 'STATUS: OPEN TO WORK',
       title: 'Software, AI & HPC Engineer.',
-      bioPrefix: 'Neolaureato magistrale al ',
+      bioPrefix: 'Laureato magistrale al ',
       bioUni: 'Politecnico di Milano',
       bioSuffix:
-        ' (107/110) con laurea triennale in Ingegneria Informatica (101/110). Progetto sistemi software scalabili, pipeline di Deep Learning & Computer Vision e soluzioni ottimizzate ad alte prestazioni.',
+        ' (107/110) con laurea triennale in Ingegneria Informatica (101/110). Background trasversale su sistemi paralleli, embedded e distribuiti, backend, DevOps, AI/ML e data science.',
       allProjects: 'TUTTI I PROGETTI',
     },
     projects: {
-      mod01Title: 'Titolo della tua Tesi Magistrale (da personalizzare)',
+      mod01Title: 'Automatic Tiling & Multicore Mapping per GEMM su GAP9 con MLIR',
       mod01Desc:
-        "Breve descrizione tecnica del problema affrontato, dell'architettura parallela/ottimizzata sviluppata e dello speedup o risultato ottenuto rispetto alla baseline.",
+        'Tesi Magistrale in collaborazione con EssilorLuxottica: compilatore basato su MLIR per generare kernel multicore ottimizzati sul cluster RISC-V a 8 core del processore GAP9, validato su GVSoC.',
       mod01Cta: 'SPECIFICHE',
       mod02Desc:
-        'Due challenge progettuali sviluppate al Politecnico di Milano focalizzate su Image Classification, architetture CNN/Transfer Learning e Time-Series Forecasting.',
+        'Due challenge competitive di Deep Learning al Politecnico di Milano: classificazione sbilanciata a 8 classi (ConvNeXt XLarge, MixUp/CutMix) e U-Net custom con spatial attention per segmentazione (3° in classifica).',
       mod02Cta: 'DETTAGLI',
       mod03Desc:
-        'Implementazione ingegnerizzata completa in Java con architettura MVC, comunicazione di rete doppia (Socket & RMI), supporto multi-partita, CLI e GUI JavaFX.',
+        'Implementazione in team del gioco da tavolo MyShelfie in Java con architettura MVC, doppio livello di rete (RMI & Socket TCP), server multi-partita concorrente, CLI, GUI JavaFX e diagrammi UML.',
       mod03Cta: 'DETTAGLI',
     },
     education: {
       mscTitle: 'Laurea Magistrale in High Performance Computing Engineering',
-      mscSub: 'HPC, Sistemi Paralleli e Distribuiti, AI',
+      mscSub: 'Politecnico di Milano // Ott 2026 — Tesi MLIR/RISC-V con EssilorLuxottica',
       bscTitle: 'Laurea Triennale in Ingegneria Informatica',
-      bscSub: 'Politecnico di Milano // Computer Science Engineering',
+      bscSub: 'Politecnico di Milano // Set 2023 — Computer Engineering',
     },
     archiveCard: {
       title: 'Esplora Archivio Progetti',
-      desc: 'Tutti i progetti universitari e indipendenti filtrabili per categoria.',
+      desc: 'Tutti i progetti universitari e indipendenti filtrabili per origine e parola chiave.',
     },
   },
 } as const;

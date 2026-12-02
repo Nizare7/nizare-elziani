@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, Check, Copy, Sun, Moon } from 'lucide-react';
+import { Volume2, VolumeX, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import { sfx } from '../utils/sound';
 import { TorxScrew, AudioJackIcon } from './HardwareIcons';
 import { TRANSLATIONS, getStoredLang, type Lang } from '../i18n/translations';
@@ -10,7 +10,6 @@ interface NavbarProps {
 
 export default function Navbar({ currentPath }: NavbarProps) {
   const [sfxOn, setSfxOn] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [dark, setDark] = useState(false);
   const [lang, setLang] = useState<Lang>('en');
   const [knobTurns, setKnobTurns] = useState(0);
@@ -56,14 +55,6 @@ export default function Navbar({ currentPath }: NavbarProps) {
     setSfxOn(sfx.toggle());
   };
 
-  const handleCopyEmail = () => {
-    const user = 'nizare.elziani';
-    const domain = 'gmail.com';
-    navigator.clipboard.writeText(`${user}@${domain}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
-
   const isHome = currentPath === '/';
   const isArchive = currentPath.startsWith('/archive');
   const t = TRANSLATIONS[lang].nav;
@@ -91,7 +82,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
               <AudioJackIcon />
             </div>
             <span className="font-bold tracking-tight text-base sm:text-lg uppercase">
-              NIZARE ELZIANI
+              NIZARE EL ZIANI
             </span>
           </div>
         </a>
@@ -129,18 +120,14 @@ export default function Navbar({ currentPath }: NavbarProps) {
             aria-label={`${t.langSwitch} (${lang.toUpperCase()})`}
             className="group relative w-8 h-8 rounded-full border border-[#181818] bg-[#ECEEEB] dark:bg-[#2A2A28] shadow-[1px_1px_0px_#181818] dark:shadow-[1px_1px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:scale-[0.94] active:shadow-none flex items-center justify-center cursor-pointer transition-[transform,border-color] duration-75 hover:border-[#FF4F00]"
           >
-            {/* Ghiera rotante con tacca indicatrice arancione stile OP-1 */}
             <span
               style={{ transform: `rotate(${knobTurns * 180}deg)` }}
               className="absolute inset-0 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
             >
-              {/* Tacca arancione principale */}
               <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-1 h-1.5 rounded-full bg-[#FF4F00]" />
-              {/* Tacca opposta */}
               <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#181818]/30 dark:bg-white/30" />
             </span>
 
-            {/* Anello interno incassato */}
             <span className="w-5 h-5 rounded-full border border-[#181818]/25 dark:border-white/15 flex items-center justify-center">
               <span
                 key={lang}
@@ -191,14 +178,16 @@ export default function Navbar({ currentPath }: NavbarProps) {
             {sfxOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
           </button>
 
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] bg-[#FF4F00] text-white font-bold flex items-center gap-1.5 cursor-pointer te-key"
+          {/* CTA LinkedIn (nessun dato sensibile esposto) */}
+          <a
+            href="https://www.linkedin.com/in/nizare-el-ziani/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] bg-[#FF4F00] text-white font-bold flex items-center gap-1 cursor-pointer te-key"
           >
-            {copied ? <Check size={14} /> : <Copy size={14} />}
-            <span>{copied ? t.copied : t.email}</span>
-          </button>
+            <span>{t.contact}</span>
+            <ArrowUpRight size={14} />
+          </a>
         </div>
       </div>
     </header>
