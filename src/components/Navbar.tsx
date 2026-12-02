@@ -55,8 +55,10 @@ export default function Navbar({ currentPath }: NavbarProps) {
     setSfxOn(sfx.toggle());
   };
 
-  const isHome = currentPath === '/';
-  const isArchive = currentPath.startsWith('/archive');
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const cleanPath = currentPath.replace(/\/$/, '') || '/';
+  const isHome = cleanPath === (base || '/');
+  const isArchive = cleanPath === `${base}/archive`;;
   const t = TRANSLATIONS[lang].nav;
 
   return (
