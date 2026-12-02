@@ -229,6 +229,70 @@ class MechanicalSoundEngine {
       // Ignora errori se bloccato dal browser
     }
   }
+
+  // 5. Selettore rotativo di precisione stile OP-1 / Alps (scatto metallico asciutto + risonanza scocca)
+  public playDialDetent(stepIndex: number = 0) {
+    if (!this.enabled) return;
+    try {
+      const ctx = this.getContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      // Micro-variazione di pitch tra le 3 posizioni (ALL / UNI / IND)
+      const scale = [0.94, 1.0, 1.07][stepIndex % 3];
+
+      // 1. Scatto metallico secco della sfera che entra nella sede (9ms)
+      const snapOsc = ctx.createOscillator();
+      const snapGain = ctx.createGain();
+      snapOsc.type = 'triangle';
+      snapOsc.frequency.setValueAtTime(1950 * scale, now);
+      snapOsc.frequency.exponentialRampToValueAtTime(360 * scale, now + 0.01);
+
+      snapGain.gain.setValueAtTime(0.2, now);
+      snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.012);
+
+      snapOsc.connect(snapGain);
+      snapGain.connect(ctx.destination);
+      snapOsc.start(now);
+      snapOsc.stop(now + 0.014);
+
+      // 2. Risonanza compatta del telaio in alluminio (22ms, asciutta senza coda bassa)
+      const bodyOsc = ctx.createOscillator();
+      const bodyGain = ctx.createGain();
+      bodyOsc.type = 'sine';
+      bodyOsc.frequency.setValueAtTime(420 * scale, now + 0.002);
+      bodyOsc.frequency.exponentialRampToValueAtTime(135 * scale, now + 0.024);
+
+      bodyGain.gain.setValueAtTime(0.18, now + 0.002);
+      bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
+
+      bodyOsc.connect(bodyGain);
+      bodyGain.connect(ctx.destination);
+      bodyOsc.start(now + 0.002);
+      bodyOsc.stop(now + 0.028);
+
+      // 3. Micro-attrito metallico della ghiera (12ms)
+      const noise = ctx.createBufferSource();
+      noise.buffer = this.getNoiseBuffer(ctx);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(3400 * scale, now);
+      filter.Q.setValueAtTime(4.0, now);
+
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.14, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.013);
+
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(ctx.destination);
+      noise.start(now);
+      noise.stop(now + 0.015);
+    } catch {
+      // Ignora errori se bloccato dal browser
+    }
+  }
 }
 
 export const sfx = new MechanicalSoundEngine();

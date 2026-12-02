@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectArchive from '../components/ProjectArchive';
+import { TorxScrew, UsbCIcon } from '../components/HardwareIcons';
+import { ArrowLeft, Database } from 'lucide-react';
+import { TRANSLATIONS } from '../i18n/translations';
+
+const t = TRANSLATIONS.en;
+---
+
+<Layout title="Archive // Nizare Elziani">
+  <!-- HEADER CHASSIS ARCHIVIO (con 4 Viti Torx) -->
+  <section class="relative border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-7 mb-8 te-shadow">
+    <TorxScrew className="absolute top-1.5 left-1.5" />
+    <TorxScrew className="absolute top-1.5 right-1.5" />
+    <TorxScrew className="absolute bottom-1.5 left-1.5" />
+    <TorxScrew className="absolute bottom-1.5 right-1.5" />
+
+    <div class="px-1">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[#181818]/20">
+        <div class="flex items-center gap-2">
+          <Database size={16} className="text-[#FF4F00]" />
+          <span class="font-mono text-xs font-bold uppercase tracking-wider">
+            DATABASE // 02 — FULL_PROJECT_ARCHIVE
+          </span>
+        </div>
+
+        <a
+          href="/"
+          class="group font-mono text-xs font-bold px-2.5 py-1 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1.5"
+        >
+          <ArrowLeft size={13} className="transition-transform group-hover:-translate-x-0.5 group-hover:text-[#FF4F00]" />
+          <span>01.INDEX</span>
+        </a>
+      </div>
+
+      <h1
+        data-i18n="archiveCard.title"
+        class="text-2xl sm:text-4xl font-bold tracking-tight uppercase mb-2"
+      >
+        {t.archiveCard.title}
+      </h1>
+      <p
+        data-i18n="archiveCard.desc"
+        class="text-sm sm:text-base text-[#181818]/80 max-w-2xl"
+      >
+        {t.archiveCard.desc}
+      </p>
+    </div>
+  </section>
+
+  <!-- GRIGLIA INTERATTIVA FILTRABILE -->
+  <section class="mb-10">
+    <ProjectArchive client:load />
+  </section>
+
+  <!-- FOOTER CON PORTA USB-C -->
+  <footer class="border-t-2 border-[#181818] pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[#6E6E6A]">
+    <span>© 2026 NIZARE ELZIANI // BUILT WITH ASTRO &amp; TAILWIND</span>
+    <div class="flex items-center gap-3">
+      <UsbCIcon />
+      <span class="opacity-40">|</span>
+      <span class="text-[11px]">S/N 2026-MI-HPC</span>
+    </div>
+  </footer>
+</Layout>
