@@ -73,9 +73,29 @@ export default function Navbar({ currentPath }: NavbarProps) {
         <a
           href={import.meta.env.BASE_URL}
           onPointerDown={() => sfx.playClick(400)}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3.5 group"
         >
-          <div className="w-4 h-4 bg-[#FF4F00] border border-[#181818] group-hover:rotate-90 transition-transform" />
+          {/* Logo Hardware TE: Base quadrata Signal Orange con ombra fisica + Manopola OP-1 */}
+          <div
+            className="relative w-8 h-8 shrink-0 flex items-center justify-center select-none"
+            aria-hidden="true"
+          >
+            {/* Ombra proiettata fisicamente sul piano */}
+            <span className="absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] bg-[#181818] dark:bg-[#060607] transition-transform duration-[1100ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:rotate-[315deg]" />
+
+            {/* Base quadrata arancione (si ferma a rombo: 315°) */}
+            <span className="absolute inset-0 bg-[#FF4F00] border-[1.5px] border-[#181818] transition-transform duration-[1100ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:rotate-[315deg]" />
+
+            {/* Manopola rotativa nera (1 giro completo antiorario: da 45° a -315°) */}
+            <span className="relative w-5 h-5 rounded-full bg-[#181818] border border-[#ECEEEB]/45 flex items-center justify-center rotate-[45deg] transition-transform duration-[1100ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:-rotate-[450deg]">
+              {/* Trattino arrotondato bianco OP-1 Field */}
+              <span className="absolute top-[1.5px] left-1/2 -translate-x-1/2 w-[2.5px] h-[5px] rounded-full bg-white" />
+
+              {/* Incavo centrale cilindrico */}
+              <span className="w-2.5 h-2.5 rounded-full bg-[#26282B] border border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.85)]" />
+            </span>
+          </div>
+
           <div>
             <div className="flex items-center gap-2 leading-none">
               <span className="font-mono text-xs text-[#6E6E6A]">
