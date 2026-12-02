@@ -42,45 +42,45 @@
      DARK MODE: Teenage Engineering Anodized Graphite (EP-133 / TX-6)
      ========================================================= */
   html.dark body {
-    background-color: #121314;
+    background-color: #101113;
     color: #F2F2EE;
     background-image: 
-      radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     background-size: 4px 4px, 24px 24px, 24px 24px;
   }
 
-  /* Chassis principali (alluminio anodizzato antracite) */
+  /* Livello 1: Chassis principali (alluminio anodizzato grafite) */
   html.dark .bg-\[\#F7F7F5\] {
-    background-color: #1E2022 !important;
+    background-color: #1D1F23 !important;
   }
 
-  /* Keycap / Tasti fisici (ABS grigio-ardesia stile EP-133) */
+  /* Livello 2: Keycap / Tasti fisici & Badge chiari (ABS ardesia EP-133) */
   html.dark .bg-white {
-    background-color: #2C2E31 !important;
+    background-color: #2B2E34 !important;
     color: #F2F2EE !important;
   }
 
   html.dark .hover\:bg-\[\#EAEAE6\]:hover {
-    background-color: #373A3E !important;
+    background-color: #363A42 !important;
   }
 
-  /* Bordi strutturali (senza !important così gli hover:border-[#FF4F00] funzionano!) */
+  /* Bordi strutturali (senza !important così gli hover:border-[#FF4F00] funzionano) */
   html.dark .border-\[\#181818\] {
-    border-color: #484B50;
+    border-color: #4D5159;
   }
 
   html.dark .border-\[\#181818\]\/20 {
-    border-color: rgba(242, 242, 238, 0.14);
+    border-color: rgba(242, 242, 238, 0.15);
   }
 
   html.dark .border-\[\#181818\]\/15 {
-    border-color: rgba(242, 242, 238, 0.11);
+    border-color: rgba(242, 242, 238, 0.12);
   }
 
   html.dark .border-\[\#181818\]\/10 {
-    border-color: rgba(242, 242, 238, 0.08);
+    border-color: rgba(242, 242, 238, 0.09);
   }
 
   /* Tipografia & Serigrafia */
@@ -90,12 +90,12 @@
   }
 
   html.dark .text-\[\#6E6E6A\] {
-    color: #9B9FA6 !important;
+    color: #A0A5AE !important;
   }
 
-  /* Moduli e badge scuri (MOD-01, DATABASE // 02) */
+  /* Livello 0: Moduli rack scuri e badge codice (MOD-02, MOD-03, DATABASE // 02) */
   html.dark .bg-\[\#181818\]:not(.te-key) {
-    background-color: #111214 !important;
+    background-color: #141619 !important;
   }
 }
 
@@ -105,7 +105,7 @@ html.dark .focus\:border-\[\#FF4F00\]:focus {
   border-color: #FF4F00 !important;
 }
 
-/* Scocca hardware con filo di luce superiore */
+/* Scocca hardware chiara con filo di luce superiore */
 .te-shadow {
   box-shadow: 
     inset 0 1px 0 rgba(255, 255, 255, 0.65),
@@ -114,17 +114,21 @@ html.dark .focus\:border-\[\#FF4F00\]:focus {
 
 html.dark .te-shadow {
   box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    3px 3px 0px #070708;
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    3px 3px 0px #060607;
 }
 
-/* Card progetto con bordo che si illumina in arancione al passaggio */
-.te-card {
-  transition: border-color 0.15s ease;
+/* Scocca hardware scura (DATABASE // 02): evita lo scalino bianco in alto/sinistra */
+.te-shadow-dark {
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    3px 3px 0px #181818;
 }
 
-.te-card:hover {
-  border-color: #FF4F00 !important;
+html.dark .te-shadow-dark {
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    3px 3px 0px #060607;
 }
 
 /* Display LCD incassato nella scocca */
@@ -135,10 +139,10 @@ html.dark .te-shadow {
 }
 
 html.dark .te-lcd {
-  background-color: #131A13 !important;
+  background-color: #111811 !important;
   box-shadow: 
     inset 0 2px 8px rgba(0, 0, 0, 0.95),
-    0 1px 0 rgba(255, 255, 255, 0.07);
+    0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* =========================================================
@@ -159,28 +163,35 @@ html.dark .te-lcd {
 html.dark .te-key {
   box-shadow: 
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    3px 3px 0px #070708;
+    3px 3px 0px #060607;
 }
 
-/* Tasti ATTIVI / SCURI (01.INDEX, 02.ARCHIVE, ALL PROJECTS) */
+/* Tasti ATTIVI / SCURI (01.INDEX, 02.ARCHIVE, ALL PROJECTS, LIVE DEMO) */
 .te-key.bg-\[\#181818\] {
-  background-color: #262729 !important;
+  background-color: #1E1F22 !important;
+  color: #F5F5F2 !important;
   box-shadow: 
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     3px 3px 0px #121212 !important;
 }
 
-/* In Dark Mode i tasti attivi diventano avorio caldo EP-133 con testo scuro */
+/* In Dark Mode restano keycap scuri grafite con filo Signal Orange */
 html.dark .te-key.bg-\[\#181818\] {
-  background-color: #EAEAE4 !important;
-  color: #141413 !important;
-  border-color: #EAEAE4;
+  background-color: #141518 !important;
+  color: #F5F5F2 !important;
+  border-color: #5C6066;
   box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    3px 3px 0px #070708 !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    3px 3px 0px #060607 !important;
 }
 
-/* Tasti ARANCIONI (EMAIL, tasto attivo SkillPad) */
+/* Stato attivo selezionato nella Navbar (LED + cornice Signal Orange in entrambi i temi) */
+.te-key-active,
+html.dark .te-key-active {
+  border-color: #FF4F00 !important;
+}
+
+/* Tasti ARANCIONI (CONTACT, tasto attivo SkillPad) */
 .te-key.bg-\[\#FF4F00\] {
   background-color: #FF4F00 !important;
   box-shadow: 
@@ -193,7 +204,7 @@ html.dark .te-key.bg-\[\#FF4F00\] {
   color: #FFFFFF !important;
   box-shadow: 
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    3px 3px 0px #070708 !important;
+    3px 3px 0px #060607 !important;
 }
 
 /* Hover: contorno Signal Orange su TUTTI i tasti in Light e Dark Mode */

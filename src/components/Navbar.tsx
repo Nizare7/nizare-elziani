@@ -58,7 +58,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const cleanPath = currentPath.replace(/\/$/, '') || '/';
   const isHome = cleanPath === (base || '/');
-  const isArchive = cleanPath === `${base}/archive`;;
+  const isArchive = cleanPath === `${base}/archive`;
   const t = TRANSLATIONS[lang].nav;
 
   return (
@@ -92,24 +92,42 @@ export default function Navbar({ currentPath }: NavbarProps) {
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <a
             href={import.meta.env.BASE_URL}
-            className={`font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] font-medium te-key ${
+            aria-current={isHome ? 'page' : undefined}
+            className={`font-mono text-xs sm:text-sm px-3 py-1.5 border font-bold te-key inline-flex items-center gap-2 ${
               isHome
-                ? 'bg-[#181818] text-white'
-                : 'bg-white text-[#181818] hover:bg-[#EAEAE6]'
+                ? 'te-key-active bg-[#181818] text-white border-[#FF4F00]'
+                : 'bg-white text-[#181818] border-[#181818] hover:bg-[#EAEAE6]'
             }`}
           >
-            01.INDEX
+            <span
+              aria-hidden="true"
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                isHome
+                  ? 'bg-[#FF4F00] shadow-[0_0_5px_#FF4F00]'
+                  : 'bg-[#181818]/25 dark:bg-white/25'
+              }`}
+            />
+            <span>01.INDEX</span>
           </a>
 
           <a
             href={`${import.meta.env.BASE_URL}archive`}
-            className={`font-mono text-xs sm:text-sm px-3 py-1.5 border border-[#181818] font-medium te-key ${
+            aria-current={isArchive ? 'page' : undefined}
+            className={`font-mono text-xs sm:text-sm px-3 py-1.5 border font-bold te-key inline-flex items-center gap-2 ${
               isArchive
-                ? 'bg-[#181818] text-white'
-                : 'bg-white text-[#181818] hover:bg-[#EAEAE6]'
+                ? 'te-key-active bg-[#181818] text-white border-[#FF4F00]'
+                : 'bg-white text-[#181818] border-[#181818] hover:bg-[#EAEAE6]'
             }`}
           >
-            02.ARCHIVE
+            <span
+              aria-hidden="true"
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                isArchive
+                  ? 'bg-[#FF4F00] shadow-[0_0_5px_#FF4F00]'
+                  : 'bg-[#181818]/25 dark:bg-white/25'
+              }`}
+            />
+            <span>02.ARCHIVE</span>
           </a>
 
           {/* Push-Encoder Rotativo per Lingua (EN / IT) */}

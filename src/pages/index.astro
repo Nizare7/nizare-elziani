@@ -273,30 +273,32 @@ const t = TRANSLATIONS.en;
     <!-- Modulo Accesso Archivio Completo (5 colonne) -->
     <a
       href={`${import.meta.env.BASE_URL}archive`}
-      class="lg:col-span-5 border-2 border-[#181818] bg-[#181818] text-white p-5 te-shadow hover:border-[#FF4F00] transition-colors flex flex-col justify-between group"
+      class="lg:col-span-5 block h-full border-2 border-[#181818] bg-[#181818] text-white p-5 sm:p-6 te-shadow-dark hover:border-[#FF4F00] transition-colors group"
     >
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="font-mono text-xs text-[#FF4F00] font-bold">DATABASE // 02</span>
-          <span class="font-mono text-[10px] text-white/60 border border-white/25 px-1.5 py-0.5">
-            STORAGE
-          </span>
+      <div class="h-full flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs text-[#FF4F00] font-bold">DATABASE // 02</span>
+            <span class="font-mono text-[10px] text-white/60 border border-white/25 px-1.5 py-0.5">
+              STORAGE
+            </span>
+          </div>
+          <Layers size={18} className="text-white/70 group-hover:text-[#FF4F00] transition-colors" />
         </div>
-        <Layers size={18} className="text-white/70 group-hover:text-[#FF4F00] transition-colors" />
-      </div>
 
-      <div class="my-4">
-        <h3 data-i18n="archiveCard.title" class="text-xl sm:text-2xl font-bold uppercase mb-1">
-          {t.archiveCard.title}
-        </h3>
-        <p data-i18n="archiveCard.desc" class="font-mono text-xs text-white/75">
-          {t.archiveCard.desc}
-        </p>
-      </div>
+        <div class="my-5">
+          <h3 data-i18n="archiveCard.title" class="text-xl sm:text-2xl font-bold uppercase mb-1 text-white">
+            {t.archiveCard.title}
+          </h3>
+          <p data-i18n="archiveCard.desc" class="font-mono text-xs text-white/75">
+            {t.archiveCard.desc}
+          </p>
+        </div>
 
-      <div class="font-mono text-xs font-bold text-[#88FF88] flex items-center gap-1">
-        <span>OPEN_ARCHIVE.EXE</span>
-        <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <div class="font-mono text-xs font-bold text-[#88FF88] flex items-center gap-1 pt-2 border-t border-white/15">
+          <span>OPEN_ARCHIVE.EXE</span>
+          <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </div>
       </div>
     </a>
   </section>

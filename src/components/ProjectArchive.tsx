@@ -271,8 +271,10 @@ export default function ProjectArchive() {
                     >
                       {/* Pallino LED esatto al centro della coordinata polare */}
                       <span
-                        className={`w-1.5 h-1.5 rounded-full border border-[#181818] transition-colors ${
-                          isActive ? 'bg-[#FF4F00]' : 'bg-[#F7F7F5]'
+                        className={`w-1.5 h-1.5 rounded-full border transition-all ${
+                          isActive
+                            ? 'bg-[#FF4F00] border-[#181818] shadow-[0_0_5px_#FF4F00]'
+                            : 'bg-[#181818]/20 dark:bg-[#121316] border-[#181818]/60 dark:border-[#5C6066]'
                         }`}
                       />
                       {/* Testo posizionato lateralmente/sotto rispetto al pallino */}
@@ -563,7 +565,11 @@ export default function ProjectArchive() {
                       <span>SOURCE</span>
                     </a>
                   ) : (
-                    <span className="font-mono text-[11px] font-bold px-3 py-2 bg-white/60 text-[#6E6E6A] border border-[#181818]/30 inline-flex items-center gap-1.5">
+                    <span className="font-mono text-[11px] font-bold px-3 py-2 bg-[#181818]/5 dark:bg-[#121316] text-[#525450] dark:text-[#A0A5AE] border border-dashed border-[#181818]/45 dark:border-[#5C6066] inline-flex items-center gap-2 select-none">
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-[#181818]/30 dark:bg-white/25"
+                      />
                       <span>PRIVATE_REPO</span>
                     </span>
                   )}
@@ -572,7 +578,7 @@ export default function ProjectArchive() {
                       href={activeProject.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs font-bold px-3.5 py-2 bg-[#181818] text-white border border-[#181818] te-key inline-flex items-center gap-1.5"
+                      className="font-mono text-xs font-bold px-3.5 py-2 bg-[#181818] text-white border border-[#FF4F00] te-key inline-flex items-center gap-1.5"
                     >
                       <span>LIVE DEMO</span>
                       <ArrowUpRight size={15} className="text-[#FF4F00]" />
