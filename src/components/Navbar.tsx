@@ -89,7 +89,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
             {/* Manopola rotativa nera (1 giro completo antiorario: da 45° a -315°) */}
             <span className="relative w-5 h-5 rounded-full bg-[#181818] border border-[#ECEEEB]/45 flex items-center justify-center rotate-[45deg] transition-transform duration-[1100ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:-rotate-[450deg]">
               {/* Trattino arrotondato bianco OP-1 Field */}
-              <span className="absolute top-[1.5px] left-1/2 -translate-x-1/2 w-[2.5px] h-[5px] rounded-full bg-white" />
+              <span className="absolute top-[1.5px] left-1/2 -translate-x-1/2 w-[2.5px] h-[5px] rounded-full bg-[#FFFFFF]" />
 
               {/* Incavo centrale cilindrico */}
               <span className="w-2.5 h-2.5 rounded-full bg-[#26282B] border border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.85)]" />

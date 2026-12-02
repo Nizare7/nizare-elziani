@@ -16,6 +16,10 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   body {
     background-color: #C7C9C3;
     color: #181818;

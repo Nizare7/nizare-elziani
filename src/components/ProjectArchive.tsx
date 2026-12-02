@@ -303,19 +303,19 @@ export default function ProjectArchive() {
                 aria-label={`Filter selector: ${currentOriginMeta.label[lang]}`}
                 className="relative w-12 h-12 rounded-full border-2 border-[#181818] bg-[#FF4F00] shadow-[2px_2px_0px_#181818] dark:shadow-[2px_2px_0px_#000000] cursor-pointer flex items-center justify-center focus:outline-none hover:brightness-105 transition-[filter]"
               >
-                {/* Corona rotante con pallino bianco allineato agli stessi angoli (180°, 300°, 420°) */}
+                {/* Incavo circolare stile OP-1 (livello inferiore) */}
                 <span
-                  style={{ transform: `rotate(${dialAngle}deg)` }}
-                  className="absolute inset-0 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
-                >
-                  <span className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white border border-[#181818]" />
-                </span>
-
-                {/* Incavo circolare stile OP-1 */}
-                <span
-                  className="w-6 h-6 rounded-full border border-[#181818]/45 bg-[#E64500] shadow-[inset_0_2px_3px_rgba(0,0,0,0.38)] pointer-events-none"
+                  className="relative z-0 w-6 h-6 rounded-full border border-[#181818]/45 bg-[#E64500] shadow-[inset_0_2px_3px_rgba(0,0,0,0.38)] pointer-events-none"
                   aria-hidden="true"
                 />
+
+                {/* Corona rotante in primo piano (z-10) con trattino bianco arrotondato */}
+                <span
+                  style={{ transform: `rotate(${dialAngle}deg)` }}
+                  className="absolute inset-0 z-10 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
+                >
+                  <span className="absolute top-[0.5px] left-1/2 -translate-x-1/2 w-[5px] h-[11.5px] rounded-full bg-[#FFFFFF] border border-[#181818]" />
+                </span>
               </button>
             </div>
 
