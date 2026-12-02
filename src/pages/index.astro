@@ -32,10 +32,12 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           </div>
         </div>
 
-        <!-- Titolo e Ruolo -->
-        <p class="font-mono text-xs sm:text-sm text-[#FF4F00] font-bold mb-2">
-          M.SC. HIGH PERFORMANCE ENGINEERING @ POLIMI
-        </p>
+        <!-- Targhetta Tecnica Serigrafata -->
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 mb-3 border border-[#181818] bg-white font-mono text-[11px] sm:text-xs font-bold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FF4F00]" aria-hidden="true"></span>
+          <span class="text-[#FF4F00]">M.SC. HIGH PERFORMANCE ENGINEERING</span>
+          <span class="text-[#6E6E6A]">// POLIMI</span>
+        </div>
         <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] mb-4 uppercase">
           Software, AI &amp; HPC Engineer.
         </h1>
@@ -205,7 +207,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
 
   <!-- SEZIONE EDUCATION & CALLOUT ARCHIVIO -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-    <!-- Spec Sheet Formazione (7 colonne) -->
+<!-- Spec Sheet Formazione (7 colonne) -->
     <div class="relative lg:col-span-7 border-2 border-[#181818] bg-[#F7F7F5] p-5 sm:p-6 te-shadow">
       {/* 4 Viti Torx agli angoli della scocca */}
       <TorxScrew className="absolute top-1.5 left-1.5" />
@@ -218,8 +220,11 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
           <div class="flex items-center gap-2">
             <GraduationCap size={18} />
             <h2 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
-              EDUCATION_LOG // POLITECNICO DI MILANO
+              EDUCATION_LOG
             </h2>
+            <span class="font-mono text-[10px] font-bold text-[#FF4F00] border border-[#181818] bg-white px-1.5 py-0.5">
+              POLIMI
+            </span>
           </div>
           <div class="w-10 h-3 te-speaker-grid hidden sm:block" aria-hidden="true"></div>
         </div>
@@ -227,10 +232,10 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
         <div class="space-y-4 font-mono text-xs sm:text-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#181818]/10">
             <div>
-              <span class="font-bold block text-[#181818]">M.Sc. in High Performance Engineering</span>
+              <span class="font-bold block text-[#181818]">M.Sc. in High Performance Computing Engineering</span>
               <span class="text-xs text-[#6E6E6A]">HPC, Parallel &amp; Distributed Systems, AI</span>
             </div>
-            <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center">
+            <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center shrink-0">
               107 / 110
             </span>
           </div>
@@ -240,7 +245,7 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
               <span class="font-bold block text-[#181818]">B.Sc. in Computer Science Engineering</span>
               <span class="text-xs text-[#6E6E6A]">Ingegneria Informatica</span>
             </div>
-            <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center">
+            <span class="bg-white border border-[#181818] px-2 py-0.5 font-bold self-start sm:self-center shrink-0">
               101 / 110
             </span>
           </div>
@@ -248,13 +253,18 @@ import { ArrowUpRight, FolderGit2, GraduationCap, Cpu, Layers, Code2 } from 'luc
       </div>
     </div>
 
-    <!-- Modulo Accesso Archivio Completo (5 colonne) -->
+<!-- Modulo Accesso Archivio Completo (5 colonne) -->
     <a
       href="/archive"
       class="lg:col-span-5 border-2 border-[#181818] bg-[#181818] text-white p-5 te-key flex flex-col justify-between group"
     >
-      <div class="flex items-center justify-between">
-        <span class="font-mono text-xs text-[#FF4F00] font-bold">DATABASE // 02</span>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs text-[#FF4F00] font-bold">DATABASE // 02</span>
+          <span class="font-mono text-[10px] text-white/60 border border-white/25 px-1.5 py-0.5">
+            STORAGE
+          </span>
+        </div>
         <Layers size={18} className="text-white/70 group-hover:text-[#FF4F00] transition-colors" />
       </div>
 

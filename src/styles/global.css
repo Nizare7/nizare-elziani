@@ -235,3 +235,32 @@ html.dark .te-pad-led {
   background-color: #88FF88;
   box-shadow: 0 0 5px #88FF88;
 }
+
+/* Impronta circolare incisa stile keycap OP-1 sui tasti SkillPad */
+.te-keycap-dish {
+  position: relative;
+}
+
+.te-keycap-dish::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(24, 24, 24, 0.07);
+  box-shadow: inset 0 1px 1px rgba(24, 24, 24, 0.04);
+  pointer-events: none;
+}
+
+html.dark .te-keycap-dish::after {
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.te-keycap-dish.bg-\[\#FF4F00\]::after {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
+}

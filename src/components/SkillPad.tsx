@@ -88,7 +88,7 @@ export default function SkillPad() {
         </div>
       </div>
 
-      {/* Griglia 3x3 Tasti Fisici */}
+{/* Griglia 3x3 Tasti Fisici con incavo OP-1 */}
       <div className="grid grid-cols-3 gap-2.5">
         {SKILLS.map((skill) => {
           const isSelected = active.id === skill.id;
@@ -99,13 +99,13 @@ export default function SkillPad() {
               data-sfx="custom"
               onPointerDown={() => sfx.playPad(skill.freq)}
               onClick={() => setActive(skill)}
-              className={`group py-2.5 px-2 border border-[#181818] font-mono text-[11px] sm:text-xs font-bold cursor-pointer te-key flex flex-col justify-between gap-1.5 ${
+              className={`group te-keycap-dish py-2.5 px-2 border border-[#181818] font-mono text-[11px] sm:text-xs font-bold cursor-pointer te-key flex flex-col justify-between gap-1.5 ${
                 isSelected
                   ? 'bg-[#FF4F00] text-white'
                   : 'bg-white text-[#181818] hover:bg-[#EAEAE6]'
               }`}
             >
-              <div className="w-full flex items-center justify-between">
+              <div className="w-full flex items-center justify-between relative z-10">
                 <span
                   className={`text-[9px] leading-none font-bold transition-colors ${
                     isSelected ? 'text-white/90' : 'text-[#181818]'
@@ -120,7 +120,9 @@ export default function SkillPad() {
                 />
               </div>
 
-              <span className="leading-none w-full text-center">{skill.label}</span>
+              <span className="leading-none w-full text-center relative z-10">
+                {skill.label}
+              </span>
             </button>
           );
         })}
