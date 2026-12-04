@@ -324,3 +324,32 @@ html.dark .te-keycap-dish::after {
     transform: scale(1) translateY(0);
   }
 }
+
+/* =========================================================
+   MINECRAFT ENCHANTMENT TABLE MODE (Standard Galactic Alphabet)
+   ========================================================= */
+html[data-lang="sga"] body {
+  font-family: "Silkscreen", "Noto Sans Canadian Aboriginal", "JetBrains Mono", monospace !important;
+  letter-spacing: -0.02em;
+}
+
+html[data-lang="sga"] header {
+  font-size: 0.85em;
+}
+
+html[data-lang="sga"] [data-no-sga="true"] {
+  font-family: "Space Grotesk", system-ui, sans-serif !important;
+  letter-spacing: -0.02em;
+}
+
+html[data-lang="sga"] .bg-\[\#00C853\] {
+  border-radius: 0 !important;
+  background: linear-gradient(to bottom, #4ADE80 0% 42%, #78350F 42% 100%) !important;
+  width: 11px !important;
+  height: 11px !important;
+}
+
+/* Blocca temporaneamente i click accidentali su tutta la pagina allo scatto del teletrasporto */
+html.te-teleport-lock body * {
+  pointer-events: none !important;
+}

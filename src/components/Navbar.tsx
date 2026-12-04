@@ -126,6 +126,11 @@ export default function Navbar({ currentPath }: NavbarProps) {
       setIsCooldown(true);
       setEnchantPhase('teleporting');
 
+      document.documentElement.classList.add('te-teleport-lock');
+      setTimeout(() => {
+        document.documentElement.classList.remove('te-teleport-lock');
+      }, 650);
+
       phaseTimerRef.current = setTimeout(() => {
         setEnchantPhase('settled');
       }, 1100);
@@ -202,31 +207,27 @@ export default function Navbar({ currentPath }: NavbarProps) {
         }
       `}</style>
 
-      {/* Particelle Ender nel viewport */}
+      {/* Particelle Ender nel viewport (sempre viola Ender) */}
       {isEnchanted && isCooldown && (
         <div
           aria-hidden="true"
           className="fixed inset-0 z-40 pointer-events-none overflow-hidden"
         >
-          {SCREEN_PARTICLES.map((p, idx) => {
-            const color = isPurplePhase ? p.shade : '#88FF88';
-            return (
-              <span
-                key={idx}
-                style={{
-                  left: p.left,
-                  top: p.top,
-                  width: `${p.size}px`,
-                  height: `${p.size}px`,
-                  backgroundColor: color,
-                  boxShadow: `0 0 8px ${color}`,
-                  animation: `enderScreenDrift 2600ms cubic-bezier(0.22, 1, 0.36, 1) ${p.delay}ms forwards`,
-                  transition: 'background-color 1400ms ease, box-shadow 1400ms ease',
-                }}
-                className="absolute block opacity-0"
-              />
-            );
-          })}
+          {SCREEN_PARTICLES.map((p, idx) => (
+            <span
+              key={idx}
+              style={{
+                left: p.left,
+                top: p.top,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                backgroundColor: p.shade,
+                boxShadow: `0 0 8px ${p.shade}`,
+                animation: `enderScreenDrift 2600ms cubic-bezier(0.22, 1, 0.36, 1) ${p.delay}ms forwards`,
+              }}
+              className="absolute block opacity-0"
+            />
+          ))}
         </div>
       )}
 
@@ -269,6 +270,24 @@ export default function Navbar({ currentPath }: NavbarProps) {
               >
                 {isEnchanted ? 'FapponeZ' : 'NIZARE EL ZIANI'}
               </span>
+
+              {isEnchanted && (
+                <div className="flex items-center gap-1.5 mt-1" aria-hidden="true">
+                  <span
+                    data-no-sga="true"
+                    className="font-mono text-[10px] font-bold leading-none text-[#16A34A] dark:text-[#88FF88]"
+                  >
+                    LVL 30
+                  </span>
+                  <div className="w-24 h-2 bg-[#1A211A] border border-[#181818] p-[1px] flex gap-[1px]">
+                    <span className="h-full flex-1 bg-[#88FF88]" />
+                    <span className="h-full flex-1 bg-[#88FF88]" />
+                    <span className="h-full flex-1 bg-[#88FF88]" />
+                    <span className="h-full flex-1 bg-[#88FF88]" />
+                    <span className="h-full flex-1 bg-[#88FF88]/25" />
+                  </div>
+                </div>
+              )}
             </div>
           </a>
 
