@@ -293,6 +293,45 @@ class MechanicalSoundEngine {
       // Ignora errori se bloccato dal browser
     }
   }
+
+  // 6. Easter Egg: suono reale teletrasporto Minecraft (con fallback synth)
+  public playEndermanTeleport() {
+    if (!this.enabled) return;
+    try {
+      const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+      const audio = new Audio(`${base}/sounds/ender-teleport.mp3`);
+      audio.volume = 0.65;
+      audio.play().catch(() => {
+        this.playEndermanTeleportSynth();
+      });
+    } catch {
+      this.playEndermanTeleportSynth();
+    }
+  }
+
+  private playEndermanTeleportSynth() {
+    try {
+      const ctx = this.getContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(62, now + 0.085);
+      osc.frequency.exponentialRampToValueAtTime(420, now + 0.23);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.28, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    } catch {
+      // Ignora errori se bloccato dal browser
+    }
+  }
+
 }
 
 export const sfx = new MechanicalSoundEngine();

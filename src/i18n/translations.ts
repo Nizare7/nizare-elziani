@@ -1,14 +1,52 @@
-export type Lang = 'en' | 'it';
+export type Lang = 'en' | 'it' | 'sga';
 
 export const DEFAULT_LANG: Lang = 'en';
 
 export function getStoredLang(): Lang {
   if (typeof window === 'undefined') return DEFAULT_LANG;
   const saved = localStorage.getItem('te-lang');
-  return saved === 'it' || saved === 'en' ? saved : DEFAULT_LANG;
+  return saved === 'it' || saved === 'en' || saved === 'sga' ? saved : DEFAULT_LANG;
 }
 
-export const TRANSLATIONS = {
+// Glifi runici/geometrici ad alta compatibilità universale (zero caratteri mancanti/tofu)
+const SGA_MAP: Record<string, string> = {
+  a: 'Δ',
+  b: 'ß',
+  c: '¢',
+  d: '∂',
+  e: '∃',
+  f: 'ƒ',
+  g: 'Γ',
+  h: 'Ħ',
+  i: 'ɪ',
+  j: 'נ',
+  k: 'Ƙ',
+  l: 'Λ',
+  m: 'ϻ',
+  n: 'И',
+  o: 'Ø',
+  p: '¶',
+  q: 'Ϙ',
+  r: 'Я',
+  s: '§',
+  t: '┼',
+  u: 'µ',
+  v: '√',
+  w: 'Ψ',
+  x: 'Ж',
+  y: '¥',
+  z: 'Ƶ',
+};
+
+export function toSga(text: string): string {
+  return text
+    .toLowerCase()
+    .split('')
+    .map((ch) => SGA_MAP[ch] ?? ch)
+    .join('');
+}
+
+const BASE_TRANSLATIONS = {
   en: {
     metaDescription:
       'Nizare El Ziani — Software, AI & High Performance Computing Engineer (Politecnico di Milano)',
@@ -94,3 +132,25 @@ export const TRANSLATIONS = {
     },
   },
 } as const;
+
+type TranslationTree = typeof BASE_TRANSLATIONS.en;
+
+function mapTreeToSga<T>(node: T): T {
+  if (typeof node === 'string') {
+    return toSga(node) as T;
+  }
+  if (node && typeof node === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(node)) {
+      out[k] = mapTreeToSga(v);
+    }
+    return out as T;
+  }
+  return node;
+}
+
+export const TRANSLATIONS: Record<Lang, TranslationTree> = {
+  en: BASE_TRANSLATIONS.en,
+  it: BASE_TRANSLATIONS.it,
+  sga: mapTreeToSga(BASE_TRANSLATIONS.en),
+};

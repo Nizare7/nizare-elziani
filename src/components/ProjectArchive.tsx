@@ -6,7 +6,7 @@ import {
   type ProjectOrigin,
   type ProjectItem,
 } from '../data/projects';
-import { getStoredLang, type Lang } from '../i18n/translations';
+import { getStoredLang, toSga, type Lang } from '../i18n/translations';
 import { sfx } from '../utils/sound';
 
 // Angoli polari esatti rispetto al centro della manopola (0° = ore 12, senso orario)
@@ -52,6 +52,9 @@ export default function ProjectArchive() {
   const [backdropVisible, setBackdropVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [query, setQuery] = useState('');
+
+  const tr = (text: string) => (lang === 'sga' ? toSga(text) : text);
+  const baseLang: 'en' | 'it' = lang === 'it' ? 'it' : 'en';
 
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
   const sheetRef = useRef<HTMLDivElement | null>(null);
@@ -220,8 +223,8 @@ export default function ProjectArchive() {
         project.code,
         project.domainLabel,
         project.origin,
-        project.title[lang],
-        project.summary[lang],
+        project.title[baseLang],
+        project.summary[baseLang],
         ...project.tags,
       ]
         .join(' ')
@@ -229,7 +232,7 @@ export default function ProjectArchive() {
 
       return haystack.includes(q);
     });
-  }, [selectedOrigin, query, lang]);
+  }, [selectedOrigin, query, baseLang]);
 
   return (
     <div>
@@ -287,7 +290,7 @@ export default function ProjectArchive() {
                             : 'top-2.5'
                         }`}
                       >
-                        {item.shortLabel}
+                        {tr(item.shortLabel)}
                       </span>
                     </button>
                   </React.Fragment>
@@ -300,7 +303,7 @@ export default function ProjectArchive() {
                 data-sfx="custom"
                 onClick={handleStepDial}
                 title="Rotate selector: ALL / UNIVERSITY / INDEPENDENT"
-                aria-label={`Filter selector: ${currentOriginMeta.label[lang]}`}
+                aria-label={`Filter selector: ${tr(currentOriginMeta.label[baseLang])}`}
                 className="relative w-12 h-12 rounded-full border-2 border-[#181818] bg-[#FF4F00] shadow-[2px_2px_0px_#181818] dark:shadow-[2px_2px_0px_#000000] cursor-pointer flex items-center justify-center focus:outline-none hover:brightness-105 transition-[filter]"
               >
                 {/* Incavo circolare stile OP-1 (livello inferiore) */}
@@ -321,18 +324,18 @@ export default function ProjectArchive() {
 
             <div className="border-l border-[#181818]/20 pl-4 font-mono">
               <span className="block text-[10px] text-[#6E6E6A] uppercase tracking-wider">
-                FILTER_MODE // 3-POS
+                {tr('FILTER_MODE // 3-POS')}
               </span>
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-sm sm:text-base font-bold text-[#181818]">
-                  {currentOriginMeta.label[lang]}
+                  {tr(currentOriginMeta.label[baseLang])}
                 </span>
                 <span className="text-[11px] font-bold px-1.5 py-0.5 bg-[#181818] text-[#88FF88]">
                   {counts[selectedOrigin]}
                 </span>
               </div>
               <span className="block text-[10px] text-[#6E6E6A] mt-0.5">
-                {lang === 'en' ? 'Click dial to rotate' : 'Clicca la manopola per ruotare'}
+                {tr(baseLang === 'en' ? 'Click dial to rotate' : 'Clicca la manopola per ruotare')}
               </span>
             </div>
           </div>
@@ -347,10 +350,10 @@ export default function ProjectArchive() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                lang === 'en' ? 'FILTER BY TAG / KEYWORD...' : 'FILTRA PER TAG / PAROLA...'
-              }
-              aria-label={lang === 'en' ? 'Filter projects' : 'Filtra progetti'}
+              placeholder={tr(
+                baseLang === 'en' ? 'FILTER BY TAG / KEYWORD...' : 'FILTRA PER TAG / PAROLA...'
+              )}
+              aria-label={baseLang === 'en' ? 'Filter projects' : 'Filtra progetti'}
               className="w-full font-mono text-xs pl-8 pr-8 py-2 bg-white text-[#181818] border border-[#181818] focus:outline-none focus:border-[#FF4F00]"
             />
             {query && (
@@ -371,9 +374,11 @@ export default function ProjectArchive() {
       {filteredProjects.length === 0 ? (
         <div className="border-2 border-[#181818] bg-[#F7F7F5] p-8 text-center font-mono te-shadow">
           <p className="text-sm font-bold mb-2">
-            {lang === 'en'
-              ? 'NO_MODULE_MATCH // 0 RESULTS FOUND'
-              : 'NESSUN_MODULO_TROVATO // 0 RISULTATI'}
+            {tr(
+              baseLang === 'en'
+                ? 'NO_MODULE_MATCH // 0 RESULTS FOUND'
+                : 'NESSUN_MODULO_TROVATO // 0 RISULTATI'
+            )}
           </p>
           <button
             type="button"
@@ -384,7 +389,7 @@ export default function ProjectArchive() {
             }}
             className="mt-2 font-mono text-xs font-bold px-3 py-1.5 bg-[#FF4F00] text-white border border-[#181818] cursor-pointer te-key"
           >
-            {lang === 'en' ? 'RESET DIAL' : 'AZZERA FILTRI'}
+            {tr(baseLang === 'en' ? 'RESET DIAL' : 'AZZERA FILTRI')}
           </button>
         </div>
       ) : (
@@ -416,14 +421,14 @@ export default function ProjectArchive() {
                   {/* Top: solo codice e anno */}
                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                     <span className="font-bold bg-[#181818] text-white px-2 py-0.5 group-hover:bg-[#FF4F00] transition-colors">
-                      {project.code}
+                      {tr(project.code)}
                     </span>
                     <span className="text-[#6E6E6A]">{project.year}</span>
                   </div>
 
                   {/* Centro: solo titolo essenziale */}
                   <h2 className="text-base font-bold leading-snug transition-colors">
-                    {project.title[lang]}
+                    {tr(project.title[baseLang])}
                   </h2>
 
                   {/* Bottom: solo tasto SOURCE */}
@@ -432,7 +437,7 @@ export default function ProjectArchive() {
                     onClick={(e) => e.stopPropagation()}
                   >
                     <span className="font-mono text-[10px] text-[#6E6E6A] group-hover:text-[#FF4F00] uppercase tracking-wider transition-colors">
-                      {lang === 'en' ? 'OPEN SPEC +' : 'APRI SCHEDA +'}
+                      {tr(baseLang === 'en' ? 'OPEN SPEC +' : 'APRI SCHEDA +')}
                     </span>
 
                     {project.repoUrl && (
@@ -443,7 +448,7 @@ export default function ProjectArchive() {
                         className="font-mono text-[11px] font-bold px-2.5 py-1 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1"
                       >
                         <FolderGit2 size={13} className="text-[#FF4F00]" />
-                        <span>SOURCE</span>
+                        <span>{tr('SOURCE')}</span>
                       </a>
                     )}
                   </div>
@@ -495,14 +500,14 @@ export default function ProjectArchive() {
               <div className="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-[#181818]/20">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs pt-1">
                   <span className="font-bold bg-[#181818] text-white px-2 py-0.5">
-                    {activeProject.code}
+                    {tr(activeProject.code)}
                   </span>
                   <span className="font-bold text-[#FF4F00]">
-                    {activeProject.domainLabel}
+                    {tr(activeProject.domainLabel)}
                   </span>
                   <span className="text-[#6E6E6A]">// {activeProject.year}</span>
                   <span className="px-1.5 py-0.5 border border-[#181818] bg-white text-[10px] font-bold uppercase">
-                    {activeProject.origin}
+                    {tr(activeProject.origin)}
                   </span>
                 </div>
 
@@ -510,8 +515,8 @@ export default function ProjectArchive() {
                   type="button"
                   data-sfx="custom"
                   onClick={handleCloseModal}
-                  title={lang === 'en' ? 'Close' : 'Chiudi'}
-                  aria-label={lang === 'en' ? 'Close' : 'Chiudi'}
+                  title={baseLang === 'en' ? 'Close' : 'Chiudi'}
+                  aria-label={baseLang === 'en' ? 'Close' : 'Chiudi'}
                   className="w-8 h-8 shrink-0 bg-[#181818] text-white hover:bg-[#FF4F00] active:bg-[#FF4F00] active:translate-x-[1px] active:translate-y-[1px] border border-[#181818] cursor-pointer flex items-center justify-center transition-colors"
                 >
                   <X size={16} />
@@ -523,17 +528,17 @@ export default function ProjectArchive() {
                 id="project-sheet-title"
                 className="text-xl sm:text-2xl font-bold leading-snug mb-3"
               >
-                {activeProject.title[lang]}
+                {tr(activeProject.title[baseLang])}
               </h2>
 
               <p className="text-sm sm:text-base text-[#181818]/85 leading-relaxed mb-6">
-                {activeProject.summary[lang]}
+                {tr(activeProject.summary[baseLang])}
               </p>
 
               {/* Tag Tecnologici */}
               <div className="mb-6">
                 <span className="block font-mono text-[10px] font-bold text-[#6E6E6A] uppercase tracking-wider mb-2">
-                  TECH_STACK // MODULES
+                  {tr('TECH_STACK // MODULES')}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {activeProject.tags.map((tag) => (
@@ -541,7 +546,7 @@ export default function ProjectArchive() {
                       key={tag}
                       className="font-mono text-xs px-2.5 py-1 bg-white border border-[#181818]"
                     >
-                      {tag}
+                      {tr(tag)}
                     </span>
                   ))}
                 </div>
@@ -550,7 +555,7 @@ export default function ProjectArchive() {
               {/* Footer Scheda con SOURCE & LIVE */}
               <div className="pt-4 border-t border-[#181818]/20 flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-[11px] text-[#6E6E6A]">
-                  SPEC_SHEET // {activeProject.id.toUpperCase()}
+                  {tr(`SPEC_SHEET // ${activeProject.id.toUpperCase()}`)}
                 </span>
 
                 <div className="flex items-center gap-2.5">
@@ -562,7 +567,7 @@ export default function ProjectArchive() {
                       className="font-mono text-xs font-bold px-3.5 py-2 bg-white text-[#181818] hover:bg-[#EAEAE6] border border-[#181818] te-key inline-flex items-center gap-1.5"
                     >
                       <FolderGit2 size={15} className="text-[#FF4F00]" />
-                      <span>SOURCE</span>
+                      <span>{tr('SOURCE')}</span>
                     </a>
                   ) : (
                     <span className="font-mono text-[11px] font-bold px-3 py-2 bg-[#181818]/5 dark:bg-[#121316] text-[#525450] dark:text-[#A0A5AE] border border-dashed border-[#181818]/45 dark:border-[#5C6066] inline-flex items-center gap-2 select-none">
@@ -570,7 +575,7 @@ export default function ProjectArchive() {
                         aria-hidden="true"
                         className="w-1.5 h-1.5 rounded-full bg-[#181818]/30 dark:bg-white/25"
                       />
-                      <span>PRIVATE_REPO</span>
+                      <span>{tr('PRIVATE_REPO')}</span>
                     </span>
                   )}
                   {activeProject.demoUrl && (
@@ -580,7 +585,7 @@ export default function ProjectArchive() {
                       rel="noopener noreferrer"
                       className="font-mono text-xs font-bold px-3.5 py-2 bg-[#181818] text-white border border-[#FF4F00] te-key inline-flex items-center gap-1.5"
                     >
-                      <span>LIVE DEMO</span>
+                      <span>{tr('LIVE DEMO')}</span>
                       <ArrowUpRight size={15} className="text-[#FF4F00]" />
                     </a>
                   )}

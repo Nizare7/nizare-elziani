@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { sfx } from '../utils/sound';
 import { TorxScrew, UartIcon } from './HardwareIcons';
-import { getStoredLang, type Lang } from '../i18n/translations';
+import { getStoredLang, toSga, type Lang } from '../i18n/translations';
 
 interface SkillNode {
   id: string;
@@ -130,6 +130,8 @@ const SKILLS: SkillNode[] = [
 export default function SkillPad() {
   const [active, setActive] = useState<SkillNode>(SKILLS[0]);
   const [lang, setLang] = useState<Lang>('en');
+  const tr = (text: string) => (lang === 'sga' ? toSga(text) : text);
+  const baseLang: 'en' | 'it' = lang === 'it' ? 'it' : 'en';
 
   useEffect(() => {
     setLang(getStoredLang());
@@ -158,7 +160,7 @@ export default function SkillPad() {
         <div className="flex items-center gap-1.5">
           <span className="font-mono text-[10px] text-[#6E6E6A]">+</span>
           <span className="font-mono text-xs font-bold tracking-wider uppercase">
-            UNIT // SKILL_MATRIX_3X3
+            {tr('UNIT // SKILL_MATRIX_3X3')}
           </span>
         </div>
         <UartIcon />
@@ -170,32 +172,32 @@ export default function SkillPad() {
         <div className="flex justify-between items-center text-[10px] sm:text-[11px] border-b border-[#88FF88]/20 pb-1.5 gap-2 shrink-0">
           <div className="flex items-center gap-1.5 min-w-0">
             <span className="px-1 bg-[#88FF88] text-[#1A211A] font-bold leading-tight shrink-0">
-              CH.{active.id}
+              {tr(`CH.${active.id}`)}
             </span>
             <span className="opacity-95 font-bold tracking-wide truncate">
-              {active.category}
+              {tr(active.category)}
             </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="opacity-70 hidden sm:inline">{active.freq}HZ</span>
+            <span className="opacity-70 hidden sm:inline">{tr(`${active.freq}HZ`)}</span>
             <span className="px-1 border border-[#88FF88]/40 text-[9px] leading-tight">
-              MODS:{active.modsCount}
+              {tr(`MODS:${active.modsCount}`)}
             </span>
           </div>
         </div>
 
         {/* Lettura principale stack */}
         <div className="text-xs sm:text-[13px] font-bold tracking-tight leading-snug my-1">
-          {active.tools}
+          {tr(active.tools)}
         </div>
 
         {/* Riga inferiore contesto */}
         <div className="flex items-end justify-between text-[11px] opacity-85 gap-2 border-t border-[#88FF88]/15 pt-1.5">
-          <span className="leading-snug">&gt; {active.context[lang]}</span>
+          <span className="leading-snug">&gt; {tr(active.context[baseLang])}</span>
           <span className="text-[9px] shrink-0 flex items-center gap-1 pb-0.5">
             <span className="inline-block w-1.5 h-1.5 bg-[#88FF88] animate-pulse" />
-            OK
+            {tr('OK')}
           </span>
         </div>
       </div>
@@ -233,7 +235,7 @@ export default function SkillPad() {
               </div>
 
               <span className="leading-none w-full text-center relative z-10">
-                {skill.label}
+                {tr(skill.label)}
               </span>
 
               {/* Tacca arancione sotto il tasto (diventa bianca se selezionato) */}
